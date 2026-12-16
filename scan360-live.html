@@ -357,7 +357,8 @@ function sideMetrics(S,L){const y=S.y,k=S.k,Hp=S.Hp,R=Math.round,D2R=180/Math.PI
 /* Formule de Cauchy : le périmètre d'une section convexe = intégrale de sa largeur sur 180°.
    C'est ce que mesure un mètre ruban (il passe par-dessus les creux). */
 function phiW(w){if(!w||w.length<25)return null;const f=(a,b)=>Math.atan2(Math.abs(w[a].z-w[b].z),Math.abs(w[a].x-w[b].x))*180/Math.PI;return(f(11,12)+f(23,24))/2}
-function phiMix(pw,p2){if(p2==null)return pw;if(pw==null)return p2;const s=p2/90;return pw*(1-s)+p2*s}
+function phiMix(pw,p2){if(p2==null)return pw;if(pw==null||p2>=35||Math.abs(pw-p2)>20)return p2;return(pw+p2)/2}
+function phi2D(rs,rh,r0s,r0h){const a=[];if(rs!=null&&r0s)a.push(Math.min(1,rs/r0s));if(rh!=null&&r0h)a.push(Math.min(1,rh/r0h));if(!a.length)return null;return Math.acos(a.reduce((s,v)=>s+v,0)/a.length)*180/Math.PI}
 function ring360(frames,H){const out=[];for(const f of frames){if(!f.m||f.phi==null)continue;const{top,bot}=bbox(f.m);if(top<0||bot-top<f.m.h*.4)continue;
   const Hp=bot-top+1,k=Hp/H,L_=lmPx(f.lm,f.m);let ax=null;
   if(L_){const s=[11,12,23,24].map(L_);if(s.every(p=>p&&p.v>.3))ax={sy:(s[0].y+s[1].y)/2,sx:(s[0].x+s[1].x)/2,hy:(s[2].y+s[3].y)/2,hx:(s[2].x+s[3].x)/2}}
@@ -468,7 +469,7 @@ function measure(A,L,pr,cal){const H=pr.height,rows=[],warn=[];
  if(wt){add('Composition','bmi','IMC',wt/(H/100)**2,'');if(bf!=null){add('Composition','fat','Masse grasse',wt*bf/100,'kg');add('Composition','lean','Masse maigre',wt*(1-bf/100),'kg')}}
  return{rows,warn:[...new Set(warn)],info,SM,C}}
 
-Object.assign(BS,{phiMix,phiW,ring360,q360,lmPx,runs,bbox,clean,segColor,anaFB,anaSide,sideMetrics,synth,defLevels,measure,ell,big,pickC,ZONES,median});
+Object.assign(BS,{phi2D,phiMix,phiW,ring360,q360,lmPx,runs,bbox,clean,segColor,anaFB,anaSide,sideMetrics,synth,defLevels,measure,ell,big,pickC,ZONES,median});
 })();
 </script>
 
@@ -500,7 +501,7 @@ const MODELS={lite:'https://storage.googleapis.com/mediapipe-models/pose_landmar
 let TVM=null,FS=null;
 const tmo=(p,ms,m)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error(m||'délai dépassé')),ms))]);
 async function engine(){if(!FS){TVM=await tmo(import(TV+'/vision_bundle.mjs'),25000,'moteur non chargé');FS=await tmo(TVM.FilesetResolver.forVisionTasks(TV+'/wasm'),25000,'moteur non chargé')}return FS}
-async function makePL(mode,seg,model){const fs=await engine();const o=d=>({baseOptions:{modelAssetPath:MODELS[model],delegate:d},runningMode:mode,numPoses:1,outputSegmentationMasks:seg,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
+async function makePL(mode,seg,model){const fs=await engine();const o=d=>({baseOptions:{modelAssetPath:MODELS[model],delegate:d},runningMode:mode,numPoses:1,outputSegmentationMasks:seg,minPoseDetectionConfidence:mode==='VIDEO'?.3:.5,minPosePresenceConfidence:mode==='VIDEO'?.3:.5,minTrackingConfidence:.3});
  try{return await tmo(TVM.PoseLandmarker.createFromOptions(fs,o('GPU')),30000)}catch(e){return await tmo(TVM.PoseLandmarker.createFromOptions(fs,o('CPU')),30000)}}
 function stillDetect(pl,can){const r=pl.detect(can);let soft=null,lm=null,wl=null;
  try{wl=r.worldLandmarks&&r.worldLandmarks[0]?r.worldLandmarks[0].map(p=>({x:p.x,y:p.y,z:p.z})):null;lm=r.landmarks&&r.landmarks[0]?r.landmarks[0].map(p=>({x:p.x,y:p.y,z:p.z,visibility:p.visibility})):null;
@@ -703,7 +704,7 @@ function beep(f,d){try{const a=LVS.ac||(LVS.ac=new(window.AudioContext||window.w
 function lFeat(lm,vw,vh){const P={};for(const i of[0,11,12,13,14,15,16,23,24,25,26,27,28,29,30,31,32]){const q=lm[i];P[i]={x:q.x*vw,y:q.y*vh,v:q.visibility==null?1:q.visibility}}
  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2}),shM=mid(P[11],P[12]),hpM=mid(P[23],P[24]),anM=mid(P[27],P[28]);
  const top=P[0].y-.6*Math.max(0,shM.y-P[0].y),bot=Math.max(P[29].y,P[30].y,P[31].y,P[32].y),bh=Math.max(1,bot-top),torso=Math.max(1,hpM.y-shM.y);
- return{P,shM,hpM,anM,top,bot,bh,vw,vh,shR:Math.abs(P[11].x-P[12].x)/torso}}
+ return{P,shM,hpM,anM,top,bot,bh,vw,vh,shR:Math.abs(P[11].x-P[12].x)/torso,hpR:Math.abs(P[23].x-P[24].x)/torso}}
 function lCheck(F,view){const o=LVS.ori,P=F.P;
  const tl=lTilt();if(tl){if(Math.abs(tl.p)>tl.lim[1])return'Redressez le téléphone à la verticale';if(Math.abs(tl.r)>tl.lim[0])return'Le téléphone penche sur le côté ('+Math.abs(tl.r).toFixed(1).replace('.',',')+'°)'}
  const feetCut=F.bot>F.vh*.99,headCut=F.top<F.vh*.01;
@@ -731,7 +732,9 @@ function l360(F,phi,now){const Q=LVS.q;
   lDraw(F,true,el/2000);if(el>=2000){LVS.cdT=0;Q.phase='turn';Q.t0=now;Q.lastProg=now;cap360(F,phi??0);lSay('Tournez lentement sur vous-même, par petits pas, avec une pause d\'une seconde à chaque pas. Gardez les bras écartés.','ok',true)}return}
  const fm=lFrameMsg(F);
  if(phi!=null){Q.ph=Q.ph==null?phi:Q.ph+(phi-Q.ph)*.4;const p=Q.ph;
-  if(Q.seg%2===0){if(p>=68){Q.seg++}else Q.prog=Math.max(Q.prog,Q.seg*90+p)}else{if(p<=15){Q.seg++}else Q.prog=Math.max(Q.prog,Q.seg*90+(90-p))}
+  const adv=()=>{Q.seg++;Q.lastProg=now};
+  if(Q.seg%2===0){if(p>=62)adv();else Q.prog=Math.max(Q.prog,Q.seg*90+p)}else{if(p<=28)adv();else Q.prog=Math.max(Q.prog,Q.seg*90+(90-p))}
+  if(Q.seg<4&&now-Q.lastProg>7000&&LVS.still>=300&&Q.seg>0){if(Q.seg%2===1&&p<45)adv();else if(Q.seg%2===0&&p>45)adv()}
   if(Q.seg>=4)Q.prog=360}
  const pct=Math.min(100,Math.round(Q.prog/3.6));if(pct>Q.lastPct){Q.lastPct=pct;Q.lastProg=now}
  const bin=Math.min(5,Math.floor((Q.ph??0)/15)),key=Math.min(3,Q.seg)+'-'+bin;
@@ -753,10 +756,10 @@ async function process360(recs){if(!recs||recs.length<6){status('Pas assez d\'im
   for(let i=0;i<recs.length;i++){status('Reconstruction 3D : image '+(i+1)+' sur '+recs.length+'…');await new Promise(q=>setTimeout(q,30));
    let can,r;try{can=await toCanvas(recs[i].blob);r=stillDetect(pl,can)}catch(e){continue}if(!r.soft)continue;
    const m={w:can.width,h:can.height,d:new Uint8Array(r.soft.length)};for(let j=0;j<m.d.length;j++)m.d[j]=r.soft[j]>.5?1:0;r.soft=null;
-   const pw=r.wl?BS.phiW(r.wl):null;let rr=null;if(r.lm){const L=r.lm,tl=Math.abs((L[23].y+L[24].y)/2-(L[11].y+L[12].y)/2)*can.height;if(tl>10)rr=Math.abs(L[11].x-L[12].x)*can.width/tl}
-   Q.push({m:BS.clean(m),lm:r.lm,pw,rr,phi:pw??recs[i].phi,seg:recs[i].seg,can})}
-  const rs=Q.map(q=>q.rr).filter(v=>v!=null).sort((a,b)=>a-b),r0=rs.length?rs[Math.floor(rs.length*.9)]:null;
-  if(r0)for(const q of Q){const p2=q.rr!=null?Math.acos(Math.min(1,q.rr/r0))*180/Math.PI:null;q.phi=BS.phiMix(q.pw,p2)??q.phi}}
+   const pw=r.wl?BS.phiW(r.wl):null;let rr=null,rh=null;if(r.lm){const L=r.lm,tl=Math.abs((L[23].y+L[24].y)/2-(L[11].y+L[12].y)/2)*can.height;if(tl>10){rr=Math.abs(L[11].x-L[12].x)*can.width/tl;rh=Math.abs(L[23].x-L[24].x)*can.width/tl}}
+   Q.push({m:BS.clean(m),lm:r.lm,pw,rr,rh,phi:pw??recs[i].phi,seg:recs[i].seg,can})}
+  const p90=k=>{const a=Q.map(q=>q[k]).filter(v=>v!=null).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length*.9)]:null},r0=p90('rr'),r0h=p90('rh');
+  for(const q of Q){const p2=BS.phi2D(q.rr,q.rh,r0,r0h);q.phi=BS.phiMix(q.pw,p2)??q.phi}}
  catch(e){status('Moteur de détection indisponible : vérifiez la connexion puis touchez « Reprendre » ci-dessous.',1)}
  finally{try{pl&&pl.close()}catch(e){}}
  if(Q.length<6){if(Q.length||!$('#st').classList.contains('err'))status('Reconstruction impossible : silhouettes non détectées. Vérifiez la lumière, le fond et le cadrage.',1);$('#go').disabled=false;return}
@@ -790,7 +793,7 @@ function lStep(now){const v=$('#lv');if(LVS.cap||!LVS.pl||v.readyState<2||!v.vid
  if(!F){LVS.cdT=0;LVS.prev=null;lDraw(null,false);lSay(LVS.mode==='360'&&LVS.q.phase==='turn'?'Revenez au centre de l\'image':'Placez-vous devant le téléphone, corps entier visible');return}
  const key=[0,11,12,15,16,23,24,27,28];let mv=0;if(LVS.prev)for(const i of key)mv+=Math.hypot(F.P[i].x-LVS.prev[i].x,F.P[i].y-LVS.prev[i].y);
  LVS.prev={};for(const i of key)LVS.prev[i]={x:F.P[i].x,y:F.P[i].y};mv=mv/key.length/F.bh;LVS.still=mv<.012?LVS.still+dt:Math.max(0,LVS.still-dt*2);
- if(LVS.mode==='360'){const Q=LVS.q;if(Q.phase==='prep')Q.r0=Math.max(Q.r0||0,F.shR);const p2=Q.r0?Math.acos(Math.min(1,F.shR/Q.r0))*180/Math.PI:null;l360(F,BS.phiMix(phi,p2),now);return}
+ if(LVS.mode==='360'){const Q=LVS.q;if(Q.phase==='prep'){Q.r0=Math.max(Q.r0||0,F.shR);Q.r0h=Math.max(Q.r0h||0,F.hpR)}const p2=BS.phi2D(F.shR,F.hpR,Q.r0,Q.r0h);l360(F,BS.phiMix(phi,p2),now);return}
  const view=LVS.order[LVS.step];if(!view){lDraw(F,true);lSay('Les trois photos sont prises. Touchez « Terminer et analyser ».','ok');return}
  const msg=lCheck(F,view),still=LVS.still>=450;if(!msg&&still)LVS.okT=now;
  if(LVS.cdT&&now-(LVS.okT||0)>900){LVS.cdT=0;LVS.cdN=-1}
