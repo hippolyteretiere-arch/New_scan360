@@ -109,7 +109,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
   <h2>Mesures</h2>
   <p class="mut small" id="mnote">Valeurs en cm. Saisissez une mesure prise au mètre ruban dans « Ruban » pour calibrer cette zone : la correction sera appliquée à tous vos scans suivants.</p>
   <div class="grid2" id="mt"></div>
-  <p><button class="btn" id="rescal">Réinitialiser le calibrage</button></p>
+  <p style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn pri" id="xscan">Exporter ce scan (CSV)</button><button class="btn" id="x360">Données 360° brutes (CSV)</button><button class="btn" id="rescal">Réinitialiser le calibrage</button></p>
  </div>
 </section>
 
@@ -139,11 +139,11 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 <section class="band" id="historique" style="padding-top:0">
  <div class="wrap">
   <h2>Historique</h2>
-  <div class="hrow"><select id="hsel" aria-label="Mesure à afficher"></select><button class="btn" id="csvb">Copier en CSV</button></div>
+  <div class="hrow"><select id="hsel" aria-label="Mesure à afficher"></select><button class="btn pri" id="xhist">Exporter l'historique (CSV)</button><button class="btn" id="csvb">Copier</button></div>
   <div class="hc"><svg id="hsvg"></svg></div>
   <div class="scroll"><table class="stack" id="ht"></table></div>
   <textarea class="csv" id="csv" readonly aria-label="Export CSV"></textarea>
-  <p class="mut small">L'historique est gardé dans ce navigateur, sur cet appareil. Copiez-le en CSV pour le sauvegarder ailleurs.</p>
+  <p class="mut small">L'historique est gardé dans ce navigateur, sur cet appareil. Exportez-le régulièrement en CSV pour le sauvegarder et l'analyser (Excel, Google Sheets, Numbers…).</p>
  </div>
 </section>
 
@@ -374,7 +374,7 @@ function q360(Q,h,kind){if(!Q)return null;const S=[];
    if(ws.length)S.push([f.phi,median(ws)/f.k])}}
  const B=[];for(let i=0;i<10;i++){const v=S.filter(s=>Math.abs(s[0]-i*10)<=5).map(s=>s[1]);B.push(v.length?median(v):null)}
  const filled=B.filter(v=>v!=null).length,lo=B.slice(0,2).find(v=>v!=null),hi=B.slice(8).reverse().find(v=>v!=null);
- if(filled<5||lo==null||hi==null)return{ok:false,n:S.length,filled};
+ if(filled<5||lo==null||hi==null)return{ok:false,n:S.length,filled,bins:B};
  const w0=B[0]??lo,w90=B[9]??hi;
  if(kind==='t')for(let i=0;i<10;i++)if(B[i]!=null){const a=i*Math.PI/18,e=Math.sqrt((w0*Math.cos(a))**2+(w90*Math.sin(a))**2);B[i]=Math.max(.9*e,Math.min(1.18*e,B[i]))}
  const P=[];for(let i=0;i<10;i++)if(B[i]!=null)P.push([i*10,B[i]]);if(P[0][0]>0)P.unshift([0,w0]);if(P[P.length-1][0]<90)P.push([90,w90]);
@@ -629,7 +629,7 @@ new ResizeObserver(()=>{if(S.R)renderPosture()}).observe($('#prof'));
 /* historique */
 $('#save').addEventListener('click',()=>{if(!S.R||S.demo){status('Analysez vos photos avant d\'enregistrer.',1);return}if(S.saved){status('Ce scan est déjà enregistré.');return}
  const d=new Date(),p=n=>String(n).padStart(2,'0'),v={};S.R.rows.forEach(r=>{if(r.val!=null&&isFinite(r.val))v[r.id]=+r.val.toFixed(2)});
- const id=Date.now();S.hist.push({id,date:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`,w:S.prof.weight||null,v});S.saved=id;persist();renderHist();status('Scan enregistré.')});
+ const id=Date.now();S.hist.push({id,date:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`,w:S.prof.weight||null,v,m:methodLabel()});S.saved=id;persist();renderHist();status('Scan enregistré.')});
 function allIds(){const m=new Map();(S.R?S.R.rows:[]).forEach(r=>m.set(r.id,r.label));S.hist.forEach(h=>Object.keys(h.v).forEach(k=>{if(!m.has(k))m.set(k,PL[k]||k)}));return m}
 function renderHist(){const ids=allIds(),sel=$('#hsel'),cur=sel.value||'waist';sel.innerHTML=[...ids].map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join('');sel.value=ids.has(cur)?cur:[...ids.keys()][0]||'';
  const H=S.hist,cols=[['waist','Taille'],['hip','Hanches'],['chest','Poitrine'],['bf','% MG'],['backLen','Dos']];
@@ -643,6 +643,39 @@ function drawHist(){const sv=$('#hsvg'),W=sv.clientWidth,Hh=sv.clientHeight,id=$
  (W>420||pts.length<5?pts.map((p,i)=>`<text x="${X(i)}" y="${Hh-6}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${esc(p[0].slice(5,10))}</text>`).join(''):'')}
 $('#hsel').addEventListener('change',drawHist);new ResizeObserver(drawHist).observe($('#hsvg'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=+b.dataset.del;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Suppr. ?';return}S.hist=S.hist.filter(h=>h.id!==id);if(S.saved===id)S.saved=null;persist();renderHist();renderTables()});
+/* ===== Export CSV (séparateur ; et virgule décimale, lisible directement dans Excel en français) ===== */
+const cq=v=>v==null||v===''?'':typeof v==='number'?(isFinite(v)?String(+v.toFixed(3)).replace('.',','):''):`"${String(v).replace(/"/g,'""')}"`;
+const toCSV=rows=>'﻿'+rows.map(r=>r.map(cq).join(';')).join('\r\n');
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return{iso:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`,file:`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`}};
+async function saveCSV(name,csv){const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+ try{const f=new File([blob],name,{type:'text/csv'});if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});status('Fichier « '+name+' » prêt à être enregistré ou envoyé.');return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);status('Fichier « '+name+' » téléchargé.')}
+ catch(e){const ta=$('#csv');ta.value=csv.replace('﻿','');ta.style.display='block';ta.select();status('Téléchargement bloqué : copiez le texte affiché sous l\'historique.',1)}}
+function methodLabel(){return S.A&&S.A.Q?'360° ('+S.A.Q.length+' vues)':['front','side','back'].filter(v=>S.views[v]&&S.views[v].mask).map(v=>VN[v].toLowerCase()).join(' + ')}
+/* scan courant : une ligne par mesure */
+function csvScan(){const R=S.R,st=stamp(),meth=methodLabel(),rows=[['date','groupe','id','mesure','valeur','unite','commentaire','methode_mesure','facteur_calibrage','niveau_indicatif']];
+ const lv=['faible','modérée','marquée'];
+ rows.push([st.iso,'Profil','stature','Taille saisie',S.prof.height,'cm','','saisie','','']);rows.push([st.iso,'Profil','sexe','Sexe',S.prof.sex==='f'?'femme':'homme','','','saisie','','']);
+ if(S.prof.weight)rows.push([st.iso,'Profil','poids','Poids',+S.prof.weight,'kg','','saisie','','']);
+ rows.push([st.iso,'Profil','methode','Méthode de scan',meth,'','','','','']);
+ for(const r of R.rows)rows.push([st.iso,r.g,r.id,r.label,r.val,r.unit,r.note||'',r.src||(r.cal?'face/profil':''),r.cal&&S.cal[r.cal]?S.cal[r.cal]:'',r.lvl!=null?lv[r.lvl]:'']);
+ for(const[id,lab]of LV)rows.push([st.iso,'Repères (hauteur depuis le sol)','lv_'+id,lab,S.L[id],'cm','position du repère utilisé','','','']);
+ for(const w of R.warn)rows.push([st.iso,'Avertissement','','',null,'',w,'','','']);
+ return{csv:toCSV(rows),name:'scan-'+st.file+'.csv'}}
+/* données brutes 360° : largeur de chaque section selon l'angle de vue */
+function csv360(){const A=S.A,st=stamp(),rows=[['date','zone','id','hauteur_sol_cm','angle_deg','largeur_cm','nb_vues_zone','tour_360_cm']];
+ const zs=[['neck','Cou','t'],['chest','Poitrine','t'],['underbust','Thorax bas','t'],['waist','Taille','t'],['abdomen','Ventre','t'],['hip','Hanches','t'],['thighTop','Cuisse haute (moyenne des 2)','l'],['thighMid','Mi-cuisse (moyenne des 2)','l'],['knee','Genou (moyenne des 2)','l'],['calf','Mollet (moyenne des 2)','l'],['ankle','Cheville (moyenne des 2)','l']];
+ for(const[id,lab,kd]of zs){const q=BS.q360(A.Q,S.L[id],kd);if(!q)continue;for(let a=0;a<=90;a+=10)rows.push([st.iso,lab,id,S.L[id],a,q.ok?q.wAt(a):(q.bins&&q.bins[a/10])??null,q.n,q.ok?q.circ:null])}
+ rows.push([]);rows.push(['vue','angle_estime_deg']);A.Q.forEach((f,i)=>rows.push([i+1,f.phi]));
+ return{csv:toCSV(rows),name:'scan360-brut-'+st.file+'.csv'}}
+/* historique : une ligne par scan, une colonne par mesure */
+function csvHist(){const st=stamp(),ids=[...new Set(S.hist.flatMap(h=>Object.keys(h.v)))],lab=allIds();
+ const rows=[['date','type','methode','poids_kg',...ids.map(i=>lab.get(i)||i)],['','','','',...ids]];
+ for(const h of S.hist)rows.push([h.date,h.kind==='posture'?'posture':'scan',h.m||'',h.w?+h.w:null,...ids.map(i=>h.v[i]??null)]);
+ return{csv:toCSV(rows),name:'historique-scans-'+st.file+'.csv'}}
+$('#xscan').addEventListener('click',()=>{if(!S.R){status('Aucun scan à exporter.',1);return}const x=csvScan();saveCSV(x.name,x.csv)});
+$('#x360').addEventListener('click',()=>{if(!S.A||!S.A.Q){status('Pas de données 360° : faites un scan 360°.',1);return}const x=csv360();saveCSV(x.name,x.csv)});
+$('#xhist').addEventListener('click',()=>{if(!S.hist.length){status('Historique vide : enregistrez d\'abord un scan.',1);return}const x=csvHist();saveCSV(x.name,x.csv)});
 $('#csvb').addEventListener('click',async()=>{const ids=[...new Set(S.hist.flatMap(h=>Object.keys(h.v)))],q=v=>`"${String(v).replace(/"/g,'""')}"`;
  const csv=[['date','poids',...ids].map(q).join(';'),...S.hist.map(h=>[h.date,h.w??'',...ids.map(i=>h.v[i]??'')].map(v=>typeof v==='number'?String(v).replace('.',','):q(v)).join(';'))].join('\n');
  const ta=$('#csv');ta.value=csv;try{await navigator.clipboard.writeText(csv);status('Historique copié en CSV (séparateur ;).')}catch(e){ta.style.display='block';ta.select();status('Copie bloquée : sélectionnez le texte ci-dessous.',1)}});
