@@ -52,7 +52,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
    <h1>Scan corporel 360</h1>
    <p>Trois photos au téléphone (face, profil, dos) donnent 22 tours de mensuration, les longueurs, les mesures du dos et des indicateurs de posture. Les photos restent sur votre appareil.</p>
    <div class="kf" id="kf"></div>
-   <nav class="nav"><a href="#scan" data-live="scan">Scan en direct</a><a href="#scan">Scan par photos</a><a href="#mesures">Mesures</a><a href="#dos">Dos et posture</a><a href="#historique">Historique</a></nav>
+   <nav class="nav"><a href="#scan" data-live="360">Scan 360°</a><a href="#scan">Scan par photos</a><a href="#mesures">Mesures</a><a href="#dos">Dos et posture</a><a href="#historique">Historique</a></nav>
   </div>
   <div class="av" id="avbox"><canvas id="av" aria-label="Avatar 3D construit à partir des photos"></canvas><span class="tag" id="avtag">Exemple de démonstration</span><span class="hint">Glissez pour tourner</span></div>
  </div>
@@ -75,7 +75,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 <section class="band" id="scan">
  <div class="wrap">
   <h2>Nouveau scan</h2>
-  <p class="mut"><b>Le plus simple : le scan en direct.</b> La caméra vous guide à la voix (distance, hauteur et aplomb du téléphone, pose) et prend les trois photos toute seule. Les photos sont gardées sur le téléphone : si la page se ferme, vous les retrouvez ici. Sinon, par photos : fond uni et dégagé, vêtements près du corps et contrastés avec le mur, cheveux attachés. Téléphone vertical à hauteur de hanches, à 2,5 m environ, corps entier dans l'image. Utilisez le retardateur de l'appareil photo ou demandez à quelqu'un.</p>
+  <p class="mut"><b>Le plus précis : le scan 360°.</b> Posez le téléphone, placez-vous face à lui bras écartés, puis tournez lentement sur vous-même par petits pas : la caméra vous guide à la voix et prend une vingtaine d'images, qui servent à reconstruire la forme réelle de chaque section du corps (tours) et un avatar 3D. Le scan 3 photos reste disponible. Les photos sont gardées sur le téléphone : si la page se ferme, vous les retrouvez ici. Sinon, par photos : fond uni et dégagé, vêtements près du corps et contrastés avec le mur, cheveux attachés. Téléphone vertical à hauteur de hanches, à 2,5 m environ, corps entier dans l'image. Utilisez le retardateur de l'appareil photo ou demandez à quelqu'un.</p>
   <div class="prof">
    <div><label for="pH">Taille (cm)</label><input id="pH" inputmode="decimal" value="175"></div>
    <div><label for="pS">Sexe</label><select id="pS"><option value="h">Homme</option><option value="f">Femme</option></select></div>
@@ -83,7 +83,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
   </div>
   <div class="views" id="views"></div>
   <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
-   <button class="btn pri" data-live="scan">Scan en direct (caméra)</button>
+   <button class="btn pri" data-live="360">Scan 360° (recommandé)</button>
+   <button class="btn" data-live="scan">Scan 3 photos</button>
    <button class="btn" id="go">Analyser les photos</button>
    <button class="btn" id="save">Enregistrer ce scan</button>
    <button class="btn" id="demo">Revoir l'exemple</button>
@@ -157,22 +158,22 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 .live{position:fixed;inset:0;z-index:50;background:#000;color:#fff;overflow:hidden}.live[hidden]{display:none}
 .live video,.live canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .live .mir{transform:scaleX(-1)}
-.lbar{position:absolute;left:12px;right:12px;top:64px;font:800 clamp(24px,6.4vw,42px)/1.12 Archivo,sans-serif;text-align:center;padding:14px 16px;border-radius:18px;background:rgba(214,74,46,.92);text-wrap:balance}
+.lbar{position:absolute;left:12px;right:12px;top:116px;font:800 clamp(24px,6.4vw,42px)/1.12 Archivo,sans-serif;text-align:center;padding:14px 16px;border-radius:18px;background:rgba(214,74,46,.92);text-wrap:balance}
 .lbar.ok{background:rgba(34,140,96,.93)}.lbar.cd{background:#f2c200;color:#14231e}.lbar.info{background:rgba(18,48,42,.92)}
-.ltop{position:absolute;top:10px;left:66px;right:10px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ltop{position:absolute;top:60px;left:10px;right:10px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .lb{min-height:44px;padding:0 14px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}.lb.pri{background:#f2c200;color:#14231e}
 .lbot{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75) 35%);display:flex;flex-direction:column;gap:10px;align-items:center}
 .lsteps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .lsteps button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff66;background:rgba(0,0,0,.4);color:#fff;font:600 15px Inter,sans-serif}
 .lsteps .cur{border-color:#f2c200;color:#f2c200}.lsteps .done{background:#228c60;border-color:#228c60}
-.llevel{position:absolute;left:12px;top:10px;width:44px;height:44px;border-radius:50%;border:2px solid #ffffff88;background:rgba(0,0,0,.4)}
+.llevel{position:absolute;left:10px;top:10px;min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.6);font:600 14px Inter,sans-serif;white-space:nowrap}
 .llevel i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#f2c200}
 .llevel b{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;border:1px solid #fff8}
 </style>
 <div id="live" class="live" hidden>
  <video id="lv" playsinline muted autoplay></video>
  <canvas id="lc"></canvas>
- <div class="llevel" title="Niveau du téléphone"><b></b><i></i></div>
+ <div class="llevel" id="llevel">Niveau —</div>
  <div class="ltop"><button class="lb" id="lcam">Caméra : avant</button><button class="lb" id="lvoice">Voix : oui</button><button class="lb" id="lclose">Fermer</button></div>
  <div class="lbar info" id="lmsg">Préparation…</div>
  <div class="lbot"><div class="lsteps" id="lsteps"></div><button class="lb pri" id="lfin">Terminer et analyser</button></div>
@@ -226,8 +227,8 @@ function segColor(id,bg){const w=id.width,h=id.height,a=id.data,n=w*h,m=mk(w,h);
  while(s2){const p=st[--s2],x=p%w;if(x>0)push(p-1);if(x<w-1)push(p+1);if(p>=w)push(p-w);if(p<n-w)push(p+w)}
  for(let i=0;i<n;i++)m.d[i]=ex[i]?0:1;return clean(m)}
 
-/* Bras : suivi de l'aisselle jusqu'au bout des doigts */
-function arm(X,s){const{m,cx,k,Hp,bot}=X;const y0=s<0?X.axL:X.axR;if(y0==null)return null;const pts=[];let pc=null;
+/* Bras : suivi de l'aisselle jusqu'au bout des doigts ; repères coude/poignet issus du squelette si disponibles */
+function arm(X,s,la){const{m,cx,k,Hp,bot}=X;const y0=s<0?X.axL:X.axR;if(y0==null)return null;const pts=[];let pc=null;
  for(let y=y0;y<bot;y++){const rs=runs(m,y);let lo,hi;
   if(y<X.cr){const t=pickC(rs,cx);if(!t)break;lo=t[0];hi=t[1]}else{const a=pickLeg(rs,cx,-1),b=pickLeg(rs,cx,1);if(!a||!b)break;lo=a[0];hi=b[1]}
   const c=rs.filter(r=>s<0?r[1]<lo:r[0]>hi);if(!c.length)break;
@@ -238,81 +239,148 @@ function arm(X,s){const{m,cx,k,Hp,bot}=X;const y0=s<0?X.axL:X.axR;if(y0==null)re
  for(let i=0;i<nn;i++){const y=pts[i][0],c=(pts[i][1]+pts[i][2])/2;sy+=y;sx+=c;syy+=y*y;sxy+=y*c}
  const sl=(nn*sxy-sy*sx)/((nn*syy-sy*sy)||1),cs=Math.cos(Math.atan(sl));
  const wr=i=>{const a=[];for(let j=i-2;j<=i+2;j++)if(j>=0&&j<n)a.push(pts[j][2]-pts[j][1]+1);return median(a)*cs};
- const seg=(f0,f1,mx)=>{let bi=Math.round(f0*n),bv=mx?-1:1e9;for(let i=Math.round(f0*n);i<=Math.min(n-1,Math.round(f1*n));i++){const v=wr(i);if(mx?v>bv:v<bv){bv=v;bi=i}}return{w:bv/k,y:pts[bi][0],c:(pts[bi][1]+pts[bi][2])/2}};
- const bic=seg(.05,.30,1),fa=seg(.38,.58,1),wri=seg(.64,.80,0);
- const sr=pickC(runs(m,X.ySh),cx);const ex=sr?(s<0?sr[0]:sr[1]):cx;const sx0=ex-s*.5*bic.w*k,sy0=X.ySh-.012*Hp;
- const len=Math.hypot(wri.c-sx0,wri.y-sy0)/k;
- return{pts,y0,yT:pts[n-1][0],biceps:bic,forearm:fa,wrist:wri,len,sh:[sx0,sy0]}}
+ const segI=(i0,i1,mx)=>{i0=Math.max(0,Math.min(n-1,Math.round(i0)));i1=Math.max(i0,Math.min(n-1,Math.round(i1)));let bi=i0,bv=mx?-1:1e9;for(let i=i0;i<=i1;i++){const v=wr(i);if(mx?v>bv:v<bv){bv=v;bi=i}}return{w:bv/k,y:pts[bi][0],c:(pts[bi][1]+pts[bi][2])/2}};
+ let bic,fa,wri,len=null,lm=false;
+ if(la){const d1=la.el.y-la.sh.y,d2=la.wr.y-la.el.y;if(d1>.05*Hp&&d2>.05*Hp&&la.wr.y<pts[n-1][0]+.03*Hp){const I=yy=>yy-y0;
+  bic=segI(I(la.sh.y+.3*d1),I(la.el.y-.12*d1),1);fa=segI(I(la.el.y+.1*d2),I(la.el.y+.5*d2),1);wri=segI(I(la.wr.y-.2*d2),I(la.wr.y+.01*Hp),0);
+  len=Math.hypot(la.wr.x-la.sh.x,la.wr.y-la.sh.y)/k;lm=true}}
+ if(!lm){bic=segI(.05*n,.30*n,1);fa=segI(.38*n,.58*n,1);wri=segI(.64*n,.80*n,0)}
+ if(len==null){const sr=pickC(runs(m,X.ySh),cx);const ex=sr?(s<0?sr[0]:sr[1]):cx;const sx0=ex-s*.5*bic.w*k,sy0=X.ySh-.012*Hp;len=Math.hypot(wri.c-sx0,wri.y-sy0)/k}
+ return{pts,y0,yT:pts[n-1][0],biceps:bic,forearm:fa,wrist:wri,len,lm}}
+
+/* Repères du squelette (coordonnées normalisées → pixels du masque) */
+function lmPx(lm,m){if(!lm||lm.length<33)return null;return i=>{const q=lm[i];return q?{x:q.x*m.w,y:q.y*m.h,v:q.visibility==null?1:q.visibility}:null}}
 
 /* Vue de face ou de dos */
-function anaFB(m,H){const{top,bot}=bbox(m);if(top<0||bot-top<m.h*.4)throw new Error('Silhouette non détectée');
- const Hp=bot-top+1,k=Hp/H,Y=t=>Math.round(top+t*Hp);
+function anaFB(m,H,lm){const{top,bot}=bbox(m);if(top<0||bot-top<m.h*.4)throw new Error('Silhouette non détectée');
+ const Hp=bot-top+1,k=Hp/H,Y=t=>Math.round(top+t*Hp),R=Math.round;
  const cs=[];for(let t=.28;t<=.46;t+=.01){const g=big(runs(m,Y(t)));if(g)cs.push((g[0]+g[1])/2)}
- const cx=median(cs),X={m,top,bot,k,cx,Hp,warn:[]};
+ const cx=median(cs),X={m,top,bot,k,cx,Hp,warn:[],lmUsed:false};
  const tw=y=>mw(m,y,r=>pickC(r,cx));X.tw=tw;
  X.lw=(y,s)=>mw(m,y,r=>pickLeg(r,cx,s));
- X.y=h=>Math.round(bot-h*k);const hh=y=>(bot-y)/k;
- let neckY=Y(.12),nw=1e9;for(let y=Y(.10);y<=Y(.19);y++){const w=tw(y);if(w>0&&w<nw){nw=w;neckY=y}}
+ X.y=h=>R(bot-h*k);const hh=y=>(bot-y)/k;
+ const L_=lmPx(lm,m),ok=(...ii)=>L_&&ii.every(i=>{const p=L_(i);return p&&p.v>.3&&p.y>top-.03*Hp&&p.y<bot+.03*Hp&&p.x>0&&p.x<m.w});
+ const ya=(a,b)=>(L_(a).y+L_(b).y)/2;
+ let shY=ok(11,12)?ya(11,12):null,hpJ=ok(23,24)?ya(23,24):null;const knY=ok(25,26)?ya(25,26):null,anY=ok(27,28)?ya(27,28):null;
+ const useL=shY!=null&&hpJ!=null&&hpJ-shY>.15*Hp&&hpJ-shY<.4*Hp;if(!useL){shY=null;hpJ=null}else X.lmUsed=true;
+ let neckY=Y(.12),nw=1e9;const nHi=shY!=null?Math.min(Y(.22),R(shY-.015*Hp)):Y(.19);for(let y=Y(.09);y<=nHi;y++){const w=tw(y);if(w>0&&w<nw){nw=w;neckY=y}}
  let nb=neckY;for(let y=neckY;y<Y(.27);y++)if(tw(y)>1.5*nw){nb=y;break}
  const side=(rs,t,s)=>rs.some(r=>s<0?r[1]<t[0]:r[0]>t[1]);
  const sideAt=(y,s)=>{const rs=runs(m,y),t=pickC(rs,cx);return t&&side(rs,t,s)};
- let axL=null,axR=null;for(let y=nb+Math.round(.015*Hp);y<Y(.45);y++){
+ let axL=null,axR=null;for(let y=nb+R(.015*Hp);y<Y(.45);y++){
   if(axL==null&&sideAt(y,-1)&&sideAt(y+2,-1)&&sideAt(y+4,-1))axL=y;if(axR==null&&sideAt(y,1)&&sideAt(y+2,1)&&sideAt(y+4,1))axR=y;if(axL!=null&&axR!=null)break}
  if(axL==null||axR==null)X.warn.push('Aisselles mal détectées : écartez davantage les bras du corps (30 à 45°).');
- const ax=Math.round(((axL??Y(.27))+(axR??Y(.27)))/2);
- const gap=y=>{const o=y*m.w,c=Math.round(cx);for(let x=c-2;x<=c+2;x++)if(m.d[o+x])return false;return true};
- let cr=null;const y0=bot-Math.round(.08*Hp);
+ const ax=R(((axL??Y(.27))+(axR??Y(.27)))/2);
+ const gap=y=>{const o=y*m.w,c=R(cx);for(let x=c-2;x<=c+2;x++)if(m.d[o+x])return false;return true};
+ let cr=null;const y0=bot-R(.08*Hp);
  if(gap(y0))for(let y=y0;y>Y(.38);y--)if(!gap(y)&&!gap(y-1)&&!gap(y-2)){cr=y;break}
  if(cr==null){cr=Y(.53);X.warn.push('Jambes trop serrées : écartez les pieds à largeur de hanches.')}
  const ySh=argm(nb,ax,tw,1);
  X.axL=axL;X.axR=axR;X.ax=ax;X.cr=cr;X.neckY=neckY;X.nb=nb;X.ySh=ySh;X.shW=tw(ySh)/k;
- const chest=argm(ax+Math.round(.005*Hp),ax+Math.round(.06*Hp),tw,1);
- const waist=argm(ax+Math.round(.07*Hp),cr-Math.round(.12*Hp),tw,0);
- const hip=argm(cr-Math.round(.13*Hp),cr-Math.round(.005*Hp),tw,1);
+ const D=useL?hpJ-shY:0,cl=(a,b)=>[R(a),R(Math.max(a+2,b))];
  const lwa=y=>(X.lw(y,-1)+X.lw(y,1))/2;
- const knee=argm(bot-Math.round(.31*Hp),bot-Math.round(.24*Hp),lwa,0);
- const calf=argm(bot-Math.round(.23*Hp),bot-Math.round(.13*Hp),lwa,1);
- const ankle=argm(bot-Math.round(.10*Hp),bot-Math.round(.045*Hp),lwa,0);
+ const chest=useL?argm(...cl(ax+.005*Hp,Math.max(ax+.02*Hp,shY+.35*D)),tw,1):argm(ax+R(.005*Hp),ax+R(.06*Hp),tw,1);
+ const waist=useL?argm(...cl(Math.max(chest+.03*Hp,shY+.45*D),Math.min(cr-.05*Hp,shY+.88*D)),tw,0):argm(ax+R(.07*Hp),cr-R(.12*Hp),tw,0);
+ const hip=useL?argm(...cl(Math.max(waist+.03*Hp,hpJ-.03*Hp),Math.min(cr-.005*Hp,hpJ+.07*Hp)),tw,1):argm(cr-R(.13*Hp),cr-R(.005*Hp),tw,1);
+ const knee=knY!=null?argm(...cl(knY-.025*Hp,knY+.02*Hp),lwa,0):argm(bot-R(.31*Hp),bot-R(.24*Hp),lwa,0);
+ const calf=knY!=null&&anY!=null&&anY-knY>.12*Hp?argm(...cl(knY+.15*(anY-knY),knY+.55*(anY-knY)),lwa,1):argm(bot-R(.23*Hp),bot-R(.13*Hp),lwa,1);
+ const ankle=anY!=null?argm(...cl(anY-.06*Hp,anY-.008*Hp),lwa,0):argm(bot-R(.10*Hp),bot-R(.045*Hp),lwa,0);
  const L={neck:hh(neckY),c7:hh(nb),armpit:hh(ax),chest:hh(chest),waist:hh(waist),hip:hh(hip),crotch:hh(cr),knee:hh(knee),calf:hh(calf),ankle:hh(ankle)};
  L.underbust=L.chest-.04*H;L.abdomen=L.waist-.35*(L.waist-L.hip);L.thighTop=L.crotch-.02*H;L.thighMid=(L.thighTop+L.knee)/2;
- X.lv=L;X.armL=arm(X,-1);X.armR=arm(X,1);
+ X.lv=L;
+ let laL=null,laR=null;if(ok(11,13,15,12,14,16)){const A1={sh:L_(11),el:L_(13),wr:L_(15)},A2={sh:L_(12),el:L_(14),wr:L_(16)};if(A1.sh.x<A2.sh.x){laL=A1;laR=A2}else{laL=A2;laR=A1}}
+ X.armL=arm(X,-1,laL);X.armR=arm(X,1,laR);
  if(!X.armL||!X.armR)X.warn.push('Un bras n\'a pas pu être suivi : gardez les bras écartés, mains ouvertes, sans toucher les cuisses.');
  /* posture frontale */
- const colTop=x=>{x=Math.round(x);for(let y=top;y<ax;y++)if(m.d[y*m.w+x])return y;return null};
- const shp=X.shW*k,yl=colTop(cx-.38*shp),yr=colTop(cx+.38*shp);
- const P={};if(yl!=null&&yr!=null){P.shDiff=(yl-yr)/k;P.shAng=Math.atan2(yl-yr,.76*shp)*180/Math.PI}
- let bl=-1e9,byl=0,br=1e9,byr=0;for(let y=ax+Math.round(.05*Hp);y<cr-Math.round(.06*Hp);y++){const t=pickC(runs(m,y),cx);if(!t)continue;if(t[0]>bl){bl=t[0];byl=y}if(t[1]<br){br=t[1];byr=y}}
+ const colTop=x=>{x=R(x);for(let y=top;y<ax;y++)if(m.d[y*m.w+x])return y;return null};
+ const shp=X.shW*k,P={};
+ if(ok(11,12)){const a=L_(11),b=L_(12),[l,r]=a.x<b.x?[a,b]:[b,a];P.shDiff=(l.y-r.y)/k;P.shAng=Math.atan2(l.y-r.y,r.x-l.x)*180/Math.PI;P.shSrc='squelette'}
+ else{const yl=colTop(cx-.38*shp),yr=colTop(cx+.38*shp);if(yl!=null&&yr!=null){P.shDiff=(yl-yr)/k;P.shAng=Math.atan2(yl-yr,.76*shp)*180/Math.PI}}
+ if(ok(23,24)){const a=L_(23),b=L_(24),[l,r]=a.x<b.x?[a,b]:[b,a];P.hipDiff=(l.y-r.y)/k;P.hipAng=Math.atan2(l.y-r.y,r.x-l.x)*180/Math.PI}
+ let bl=-1e9,byl=0,br=1e9,byr=0;for(let y=ax+R(.05*Hp);y<cr-R(.06*Hp);y++){const t=pickC(runs(m,y),cx);if(!t)continue;if(t[0]>bl){bl=t[0];byl=y}if(t[1]<br){br=t[1];byr=y}}
  P.crease=(byl-byr)/k;
  const tri=a=>{if(!a)return null;let s=0;for(const p of a.pts){if(p[0]>=Math.min(cr,a.wrist.y))break;const t=pickC(runs(m,p[0]),cx);if(t)s+=Math.max(0,p[1]>t[1]?p[1]-t[1]:t[0]-p[2])}return s/(k*k)};
  P.triL=tri(X.armL);P.triR=tri(X.armR);
  const ctr=y=>{const t=pickC(runs(m,y),cx);return t?(t[0]+t[1])/2:cx};
- const ya=bot-Math.round(.07*Hp),la=pickLeg(runs(m,ya),cx,-1),ra=pickLeg(runs(m,ya),cx,1);
+ const yaa=bot-R(.07*Hp),la=pickLeg(runs(m,yaa),cx,-1),ra=pickLeg(runs(m,yaa),cx,1);
  const xa=la&&ra?((la[0]+la[1])/2+(ra[0]+ra[1])/2)/2:cx;
  const xn=ctr(neckY);P.shift=(xn-xa)/k;P.pelv=(ctr(hip)-xa)/k;
- const xh=ctr(Y(.05));P.head=Math.atan2(xh-xn,neckY-Y(.05))*180/Math.PI;
+ if(ok(7,8)&&L_(7).v>.6&&L_(8).v>.6){const a=L_(7),b=L_(8),[l,r]=a.x<b.x?[a,b]:[b,a];P.head=Math.atan2(l.y-r.y,r.x-l.x)*180/Math.PI;P.headEars=true}
+ else{const xh=ctr(Y(.05));P.head=Math.atan2(xh-xn,neckY-Y(.05))*180/Math.PI}
  X.P=P;return X}
 
 /* Vue de profil */
-function anaSide(m,H){const{top,bot}=bbox(m);if(top<0||bot-top<m.h*.4)throw new Error('Silhouette de profil non détectée');
+function anaSide(m,H,lm){const{top,bot}=bbox(m);if(top<0||bot-top<m.h*.4)throw new Error('Silhouette de profil non détectée');
  const Hp=bot-top+1,k=Hp/H;
  const fr=big(runs(m,bot-Math.round(.012*Hp))),an=big(runs(m,bot-Math.round(.06*Hp)));
  let dir=1;if(fr&&an)dir=(fr[1]-an[1])>=(an[0]-fr[0])?1:-1;
- const S={m,top,bot,k,Hp,dir};S.y=h=>Math.round(bot-h*k);
+ const S={m,top,bot,k,Hp,dir,arm:null,lp:null};
+ const L_=lmPx(lm,m);
+ if(L_){const sL=[7,11,13,15,23,25,27],sR=[8,12,14,16,24,26,28],vis=a=>a.reduce((s,i)=>s+(L_(i)?L_(i).v:0),0),sd=vis(sL)>=vis(sR)?sL:sR,q=sd.map(L_);
+  if(q.every(p=>p&&p.y>top-.03*Hp&&p.y<bot+.03*Hp)){const[ear,sh,el,wr,hp,kn,ak]=q;const nose=L_(0);
+   if(nose&&Math.abs(nose.x-ear.x)>.01*Hp)dir=Math.sign(nose.x-ear.x);S.dir=dir;
+   S.lp={ear,sh,hp,kn,ak};S.arm={pts:[sh,el,wr,{x:wr.x,y:wr.y+.08*Hp}],r:.028*Hp}}}
+ S.y=h=>Math.round(bot-h*k);
  S.depth=h=>mw(m,S.y(h),big)/k;
  S.post=y=>{const r=big(runs(m,y));return r?(dir>0?-r[0]:r[1]):null};
  S.ctr=y=>{const r=big(runs(m,y));return r?(r[0]+r[1])/2:null};
  S.ax0=an?(an[0]+an[1])/2:m.w/2;return S}
 
-function sideMetrics(S,L){const y=S.y,k=S.k,Hp=S.Hp;
+function armX(A,y){const p=A.pts;for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];if(y>=Math.min(a.y,b.y)&&y<=Math.max(a.y,b.y)&&b.y!==a.y)return a.x+(b.x-a.x)*(y-a.y)/(b.y-a.y)}return null}
+function sideMetrics(S,L){const y=S.y,k=S.k,Hp=S.Hp,R=Math.round,D2R=180/Math.PI;
  const yc=y(L.c7),yw=y(L.waist),yh=y(L.hip),ycr=y(L.crotch);
- let ya=yc,pa=-1e9;for(let q=yc+Math.round(.01*Hp);q<=yw;q++){const p=S.post(q);if(p!=null&&p>pa){pa=p;ya=q}}
- let yl=yw,pl=1e9;for(let q=ya;q<=yh;q++){const p=S.post(q);if(p!=null&&p<pl){pl=p;yl=q}}
- let yb=yh,pb=-1e9;for(let q=yl;q<=ycr;q++){const p=S.post(q);if(p!=null&&p>pb){pb=p;yb=q}}
- const pc=S.post(yc),mm=v=>v/k*10,c=[];
- for(let q=yc-Math.round(.03*Hp);q<=ycr;q+=2){const p=S.post(q);if(p!=null)c.push([q,p])}
- const xh=S.ctr(S.top+Math.round(.06*Hp)),xn=S.ctr(yc),xp=S.ctr(yh);
- return{fC:mm(pa-pc),fL:mm(pa-pl),fS:mm(pa-pb),ya,yl,yb,yc,ycr,pa,c,k,
-  headF:S.dir*(xh-S.ax0)/k,lean:Math.atan2(S.dir*(xn-xp),yh-yc)*180/Math.PI}}
+ const y0=Math.max(S.top,yc-R(.05*Hp)),y1=Math.min(S.bot,ycr+R(.01*Hp)),n=y1-y0+1;
+ const raw=new Float64Array(n),okk=new Uint8Array(n);let bad=0,tot=0;
+ for(let i=0;i<n;i++){const p=S.post(y0+i);if(p==null)continue;raw[i]=p;okk[i]=1;tot++;
+  if(S.arm){const ax=armX(S.arm,y0+i);if(ax!=null){const ap=S.dir>0?-(ax-S.arm.r):(ax+S.arm.r);if(ap>=p-.006*Hp){okk[i]=0;bad++}}}}
+ let last=-1;for(let i=0;i<n;i++){if(!okk[i])continue;if(last<0){for(let j=0;j<i;j++)raw[j]=raw[i]}else if(i-last>1){for(let j=last+1;j<i;j++)raw[j]=raw[last]+(raw[i]-raw[last])*(j-last)/(i-last)}last=i}
+ if(last>=0)for(let j=last+1;j<n;j++)raw[j]=raw[last];
+ const w=Math.max(3,R(.012*Hp))|1,hw=w>>1,med=new Float64Array(n),s=new Float64Array(n);
+ for(let i=0;i<n;i++){const a=[];for(let j=i-hw;j<=i+hw;j++)a.push(raw[Math.max(0,Math.min(n-1,j))]);med[i]=median(a)}
+ for(let i=0;i<n;i++){let t=0;for(let j=i-hw;j<=i+hw;j++)t+=med[Math.max(0,Math.min(n-1,j))];s[i]=t/w}
+ const I=yy=>Math.max(0,Math.min(n-1,yy-y0)),V=yy=>s[I(yy)];
+ const am=(a,b,mx)=>{let by=a,bv=mx?-1e9:1e9;for(let q=a;q<=b;q++){const v=V(q);if(mx?v>bv:v<bv){bv=v;by=q}}return by};
+ const ya=am(yc+R(.01*Hp),yw,1),yl=am(ya,yh,0),yb=am(yl,ycr,1);
+ const pa=V(ya),pc=V(yc),pl=V(yl),pb=V(yb),mm=v=>v/k*10;
+ const st=Math.max(2,R(.02*Hp)),slope=q=>(V(q+st)-V(q-st))/(2*st);
+ const ext=(a,b,mx)=>{let bv=mx?-1e9:1e9;for(let q=a;q<=b;q++){const v=slope(q);if(mx?v>bv:v<bv)bv=v}return Math.atan(bv)*D2R};
+ const aU=ext(yc,ya,1),aL=ext(ya,yl,0),aS=ext(yl,yb,1);
+ const c=[];for(let q=y0;q<=y1;q+=2)c.push([q,V(q),okk[I(q)]]);
+ const r={fC:mm(pa-pc),fL:mm(pa-pl),fS:mm(pa-pb),kyph:aU-aL,lord:aS-aL,ya,yl,yb,yc,ycr,pa,c,k,badFrac:tot?bad/tot:0};
+ if(S.lp){const{ear,sh,hp,kn,ak}=S.lp,fw=(a,b)=>S.dir*(a.x-b.x)/k;
+  r.cva=Math.atan2(sh.y-ear.y,S.dir*(ear.x-sh.x))*D2R;if(r.cva<0)r.cva+=180;r.earSh=fw(ear,sh);r.shHp=fw(sh,hp);r.hpAk=fw(hp,ak);
+  const xl=hp.x+(ak.x-hp.x)*(kn.y-hp.y)/((ak.y-hp.y)||1);r.knee=-S.dir*(kn.x-xl)/k;r.lp=true}
+ else{const xh=S.ctr(S.top+R(.06*Hp)),xn=S.ctr(yc),xp=S.ctr(yh);r.headF=S.dir*(xh-S.ax0)/k;r.lean=Math.atan2(S.dir*(xn-xp),yh-yc)*D2R}
+ return r}
+
+/* ===== Reconstruction 360° : largeurs vues sous plusieurs angles ===== */
+/* Formule de Cauchy : le périmètre d'une section convexe = intégrale de sa largeur sur 180°.
+   C'est ce que mesure un mètre ruban (il passe par-dessus les creux). */
+function phiW(w){if(!w||w.length<25)return null;const f=(a,b)=>Math.atan2(Math.abs(w[a].z-w[b].z),Math.abs(w[a].x-w[b].x))*180/Math.PI;return(f(11,12)+f(23,24))/2}
+function phiMix(pw,p2){if(p2==null)return pw;if(pw==null)return p2;const s=p2/90;return pw*(1-s)+p2*s}
+function ring360(frames,H){const out=[];for(const f of frames){if(!f.m||f.phi==null)continue;const{top,bot}=bbox(f.m);if(top<0||bot-top<f.m.h*.4)continue;
+  const Hp=bot-top+1,k=Hp/H,L_=lmPx(f.lm,f.m);let ax=null;
+  if(L_){const s=[11,12,23,24].map(L_);if(s.every(p=>p&&p.v>.3))ax={sy:(s[0].y+s[1].y)/2,sx:(s[0].x+s[1].x)/2,hy:(s[2].y+s[3].y)/2,hx:(s[2].x+s[3].x)/2}}
+  let cx0=f.m.w/2;if(!ax){const cs=[];for(let t=.3;t<=.45;t+=.02){const g=big(runs(f.m,Math.round(top+t*Hp)));if(g)cs.push((g[0]+g[1])/2)}if(cs.length)cx0=median(cs)}
+  const axisX=y=>{if(!ax||ax.hy-ax.sy<5)return ax?ax.hx:cx0;const t=Math.max(0,Math.min(1,(y-ax.sy)/(ax.hy-ax.sy)));return ax.sx+(ax.hx-ax.sx)*t};
+  out.push({m:f.m,phi:Math.max(0,Math.min(90,f.phi)),top,bot,k,axisX})}
+ return out.length>=6?out:null}
+function q360(Q,h,kind){if(!Q)return null;const S=[];
+ for(const f of Q){const y=Math.round(f.bot-h*f.k);if(y<=f.top+1||y>=f.bot-1)continue;const ax=f.axisX(y);
+  if(kind==='t'){const w=mw(f.m,y,rs=>pickC(rs,ax));if(w>0)S.push([f.phi,w/f.k])}
+  else{const ws=[];for(let i=-1;i<=1;i++){const rs=runs(f.m,y+i),c=rs.find(r=>r[0]<=ax&&ax<=r[1]);
+    if(f.phi<55){const a=pickLeg(rs,ax,-1),b=pickLeg(rs,ax,1);if(a&&b&&!c)ws.push((a[1]-a[0]+b[1]-b[0]+2)/2)}
+    else if(f.phi>65){const g=c||pickC(rs,ax);if(g)ws.push(g[1]-g[0]+1)}}
+   if(ws.length)S.push([f.phi,median(ws)/f.k])}}
+ const B=[];for(let i=0;i<10;i++){const v=S.filter(s=>Math.abs(s[0]-i*10)<=5).map(s=>s[1]);B.push(v.length?median(v):null)}
+ const filled=B.filter(v=>v!=null).length,lo=B.slice(0,2).find(v=>v!=null),hi=B.slice(8).reverse().find(v=>v!=null);
+ if(filled<5||lo==null||hi==null)return{ok:false,n:S.length,filled};
+ const w0=B[0]??lo,w90=B[9]??hi;
+ if(kind==='t')for(let i=0;i<10;i++)if(B[i]!=null){const a=i*Math.PI/18,e=Math.sqrt((w0*Math.cos(a))**2+(w90*Math.sin(a))**2);B[i]=Math.max(.9*e,Math.min(1.18*e,B[i]))}
+ const P=[];for(let i=0;i<10;i++)if(B[i]!=null)P.push([i*10,B[i]]);if(P[0][0]>0)P.unshift([0,w0]);if(P[P.length-1][0]<90)P.push([90,w90]);
+ let I=0;for(let i=1;i<P.length;i++)I+=(P[i][0]-P[i-1][0])*Math.PI/180*(P[i][1]+P[i-1][1])/2;
+ const wAt=ph=>{for(let i=1;i<P.length;i++)if(ph<=P[i][0]){const t=(ph-P[i-1][0])/((P[i][0]-P[i-1][0])||1);return P[i-1][1]+t*(P[i][1]-P[i-1][1])}return P[P.length-1][1]};
+ return{ok:true,circ:2*I,n:S.length,filled,wAt}}
 
 const ell=(w,d)=>{const a=w/2,b=d/2;if(!(a>0&&b>0))return null;const h=((a-b)/(a+b))**2;return Math.PI*(a+b)*(1+3*h/(10+Math.sqrt(4-3*h)))};
 
@@ -351,11 +419,16 @@ function measure(A,L,pr,cal){const H=pr.height,rows=[],warn=[];
  if(!A.D)warn.push('Sans photo de profil, les profondeurs sont estimées : les tours sont moins précis.');
  const add=(g,id,label,val,unit,x)=>rows.push(Object.assign({g,id,label,val,unit:unit==null?'cm':unit},x||{}));
  const C={};
+ let n3=0;const info=[];
  for(const[id,lab,kind,coef,ratio]of ZONES){
   const fin=(w,d)=>{if(!w)return null;const raw=ell(w,d||w*ratio)*coef;return{raw,v:raw*(cal[id]||1)}};
-  if(kind==='t'){const w=TW(L[id]),r=fin(w,DP(L[id]));if(r){C[id]=r.v;add('Tronc',id,lab,r.v,'cm',{cal:id,raw:r.raw})}}
-  else for(const s of['D','G']){const w=kind==='l'?LW(L[id],s):AR(s,id);const d=kind==='l'?DP(L[id]):null;const r=fin(w,d);
-   if(r){C[id+s]=r.v;add(kind==='l'?'Jambes':'Bras',id+s,lab+(s==='D'?' droit':' gauche'),r.v,'cm',{cal:id,raw:r.raw})}}}
+  const q=kind!=='a'&&A.Q?q360(A.Q,L[id],kind):null,q3=q&&q.ok?q:null,f3=raw=>({raw,v:raw*(cal[id]||1)});
+  if(kind==='t'){const r=q3?f3(q3.circ):fin(TW(L[id]),DP(L[id]));if(q3)n3++;if(r){C[id]=r.v;add('Tronc',id,lab,r.v,'cm',{cal:id,raw:r.raw,src:q3?'360°':''})}}
+  else{if(q3)n3++;for(const s of['D','G']){let r;
+   if(kind==='l'&&q3){const wD=LW(L[id],'D'),wG=LW(L[id],'G'),f=wD&&wG?2*(s==='D'?wD:wG)/(wD+wG):1;r=f3(q3.circ*f)}
+   else{const w=kind==='l'?LW(L[id],s):AR(s,id);const d=kind==='l'?DP(L[id]):null;r=fin(w,d)}
+   if(r){C[id+s]=r.v;add(kind==='l'?'Jambes':'Bras',id+s,lab+(s==='D'?' droit':' gauche'),r.v,'cm',{cal:id,raw:r.raw,src:q3?'360°':''})}}}}
+ if(A.Q)info.push(n3?'Reconstruction 360° : '+A.Q.length+' vues utilisées, '+n3+' zones mesurées en 3D (repère « 360° »). Les bras restent mesurés de face.':'Reconstruction 360° insuffisante (angles manquants) : tours estimés par la méthode face/profil.');
  const sh=avg(V.map(v=>v.X.shW));
  add('Longueurs','height','Taille (stature)',H);add('Longueurs','shoulders','Largeur d\'épaules',sh);
  add('Longueurs','armD','Longueur bras droit (épaule → poignet)',AR('D','len'));add('Longueurs','armG','Longueur bras gauche (épaule → poignet)',AR('G','len'));
@@ -368,6 +441,7 @@ function measure(A,L,pr,cal){const H=pr.height,rows=[],warn=[];
  if(!A.B)warn.push('Sans photo de dos, la largeur du dos et la symétrie sont lues sur la photo de face.');
  const P=BX.P,back=!!A.B,nm=(pos)=>((pos)===back)?'gauche':'droite';
  if(P.shDiff!=null)add('Symétrie','shDiff','Hauteur des épaules',Math.abs(P.shDiff),'cm',{note:Math.abs(P.shDiff)<.3?'équilibrées':'épaule '+nm(P.shDiff>0)+' plus basse ('+Math.abs(P.shAng).toFixed(1).replace('.',',')+'°)',lvl:Math.abs(P.shDiff)<1?0:Math.abs(P.shDiff)<2?1:2,sig:P.shDiff});
+ if(P.hipDiff!=null)add('Symétrie','hipDiff','Hauteur du bassin',Math.abs(P.hipDiff),'cm',{note:Math.abs(P.hipDiff)<.3?'à niveau':'hanche '+nm(P.hipDiff>0)+' plus basse ('+Math.abs(P.hipAng).toFixed(1).replace('.',',')+'°)',lvl:Math.abs(P.hipDiff)<1?0:Math.abs(P.hipDiff)<2?1:2});
  add('Symétrie','crease','Plis de taille',Math.abs(P.crease),'cm',{note:Math.abs(P.crease)<.5?'à la même hauteur':'pli '+nm(P.crease>0)+' plus bas',lvl:Math.abs(P.crease)<1.5?0:Math.abs(P.crease)<3?1:2});
  if(P.triL!=null&&P.triR!=null){const a=Math.abs(P.triL-P.triR)/Math.max(P.triL,P.triR,1)*100;add('Symétrie','tri','Triangles de taille (écart)',a,'%',{note:'espace bras–tronc plus grand à '+nm(P.triL>P.triR),lvl:a<20?0:a<40?1:2})}
  add('Symétrie','shift','Décalage latéral du tronc',Math.abs(P.shift),'cm',{note:Math.abs(P.shift)<.5?'centré':'vers la '+nm(P.shift<0),lvl:Math.abs(P.shift)<1.5?0:Math.abs(P.shift)<3?1:2});
@@ -376,7 +450,14 @@ function measure(A,L,pr,cal){const H=pr.height,rows=[],warn=[];
  let SM=null;if(A.D){SM=sideMetrics(A.D,L);
   add('Profil','fC','Flèche cervicale (nuque → aplomb)',SM.fC,'mm');add('Profil','fL','Flèche lombaire (creux des reins → aplomb)',SM.fL,'mm');
   add('Profil','fS','Fessiers par rapport à l\'aplomb',SM.fS,'mm',{note:SM.fS<0?'en arrière de la ligne':'en avant de la ligne'});
-  add('Profil','headF','Avancée de la tête (vs chevilles)',SM.headF,'cm');add('Profil','lean','Inclinaison du tronc',SM.lean,'°',{note:SM.lean>=0?'vers l\'avant':'vers l\'arrière'})}
+  add('Profil','kyph','Angle de cyphose (surface du dos)',SM.kyph,'°',{note:'angle de surface, à suivre dans le temps'});add('Profil','lord','Angle de lordose (surface du dos)',SM.lord,'°',{note:'angle de surface, à suivre dans le temps'});
+  if(SM.lp){add('Profil','cva','Angle oreille–épaule',SM.cva,'°',{note:'proche de l\'angle cranio-vertébral ; repère courant au-dessus d\'environ 50°',lvl:SM.cva>=50?0:SM.cva>=44?1:2});
+   add('Profil','earSh','Oreille en avant de l\'épaule',SM.earSh,'cm',{lvl:SM.earSh<3?0:SM.earSh<6?1:2});
+   add('Profil','shHp','Épaule par rapport à la hanche',Math.abs(SM.shHp),'cm',{note:Math.abs(SM.shHp)<1?'alignées':SM.shHp>0?'en avant':'en arrière'});
+   add('Profil','hpAk','Hanche par rapport à la cheville',Math.abs(SM.hpAk),'cm',{note:Math.abs(SM.hpAk)<1?'alignées':SM.hpAk>0?'en avant':'en arrière'});
+   add('Profil','kneeL','Genou par rapport à l\'aplomb hanche–cheville',Math.abs(SM.knee),'cm',{note:Math.abs(SM.knee)<.7?'aligné':SM.knee>0?'en arrière (tendance hyperextension)':'en avant (genou fléchi)'})}
+  else{add('Profil','headF','Avancée de la tête (vs chevilles)',SM.headF,'cm');add('Profil','lean','Inclinaison du tronc',SM.lean,'°',{note:SM.lean>=0?'vers l\'avant':'vers l\'arrière'})}
+  if(SM.badFrac>.25)warn.push('Sur la photo de profil, le bras masque une partie du dos : gardez le bras bien le long du corps, sans le reculer.')}
  else warn.push('Ajoutez la photo de profil pour la courbure du dos (flèches cervicale et lombaire).');
  const wt=pr.weight>0?pr.weight:null;
  if(C.waist)add('Composition','whtr','Rapport taille / stature',C.waist/H,'',{dec:2,note:C.waist/H<.5?'< 0,5 : zone recommandée':'≥ 0,5 : au-dessus du repère 0,5'});
@@ -385,9 +466,9 @@ function measure(A,L,pr,cal){const H=pr.height,rows=[],warn=[];
   else{const q=(C.abdomen||C.waist)-C.neck;if(q>0)bf=495/(1.0324-.19077*Math.log10(q)+.15456*Math.log10(H))-450}}
  if(bf!=null&&isFinite(bf)){bf=Math.max(3,Math.min(60,bf));add('Composition','bf','Masse grasse (formule US Navy)',bf,'%')}
  if(wt){add('Composition','bmi','IMC',wt/(H/100)**2,'');if(bf!=null){add('Composition','fat','Masse grasse',wt*bf/100,'kg');add('Composition','lean','Masse maigre',wt*(1-bf/100),'kg')}}
- return{rows,warn:[...new Set(warn)],SM,C}}
+ return{rows,warn:[...new Set(warn)],info,SM,C}}
 
-Object.assign(BS,{runs,bbox,clean,segColor,anaFB,anaSide,sideMetrics,synth,defLevels,measure,ell,big,pickC,ZONES,median});
+Object.assign(BS,{phiMix,phiW,ring360,q360,lmPx,runs,bbox,clean,segColor,anaFB,anaSide,sideMetrics,synth,defLevels,measure,ell,big,pickC,ZONES,median});
 })();
 </script>
 
@@ -395,7 +476,7 @@ Object.assign(BS,{runs,bbox,clean,segColor,anaFB,anaSide,sideMetrics,synth,defLe
 {
 const $=s=>document.querySelector(s),dpr=Math.min(2,window.devicePixelRatio||1);
 const VN={front:'Face',side:'Profil',back:'Dos'};
-const VH={front:'Debout, pieds à largeur de hanches, bras écartés à 30–45°, paumes vers l\'avant.',side:'Tourné de côté, pieds joints, bras le long du corps, regard droit devant.',back:'De dos, même pose que de face. Dégagez la nuque.'};
+const VH={front:'Debout, pieds à largeur de hanches, bras écartés à 30–45°, paumes vers l\'avant.',side:'Tourné de côté, pieds joints, bras le long du corps (sans les reculer), regard droit devant, cheveux attachés.',back:'De dos, même pose que de face. Dégagez la nuque.'};
 const LV=[['neck','Cou'],['c7','Nuque'],['armpit','Aisselles'],['chest','Poitrine'],['underbust','Thorax bas'],['waist','Taille'],['abdomen','Ventre'],['hip','Hanches'],['crotch','Fourche'],['thighTop','Cuisse'],['thighMid','Mi-cuisse'],['knee','Genou'],['calf','Mollet'],['ankle','Cheville']];
 const S={views:{front:{},side:{},back:{}},A:null,L:null,R:null,demo:true,adj:{},prof:{height:175,sex:'h',weight:''},cal:{},hist:[],saved:null,rings:null};
 const KEY='scan360.v1';
@@ -421,12 +502,13 @@ const tmo=(p,ms,m)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Erro
 async function engine(){if(!FS){TVM=await tmo(import(TV+'/vision_bundle.mjs'),25000,'moteur non chargé');FS=await tmo(TVM.FilesetResolver.forVisionTasks(TV+'/wasm'),25000,'moteur non chargé')}return FS}
 async function makePL(mode,seg,model){const fs=await engine();const o=d=>({baseOptions:{modelAssetPath:MODELS[model],delegate:d},runningMode:mode,numPoses:1,outputSegmentationMasks:seg,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
  try{return await tmo(TVM.PoseLandmarker.createFromOptions(fs,o('GPU')),30000)}catch(e){return await tmo(TVM.PoseLandmarker.createFromOptions(fs,o('CPU')),30000)}}
-function stillDetect(pl,can){const r=pl.detect(can);let mask=null,lm=null;
- try{lm=r.landmarks&&r.landmarks[0]?r.landmarks[0].map(p=>({x:p.x,y:p.y,z:p.z,visibility:p.visibility})):null;
+function stillDetect(pl,can){const r=pl.detect(can);let soft=null,lm=null,wl=null;
+ try{wl=r.worldLandmarks&&r.worldLandmarks[0]?r.worldLandmarks[0].map(p=>({x:p.x,y:p.y,z:p.z})):null;lm=r.landmarks&&r.landmarks[0]?r.landmarks[0].map(p=>({x:p.x,y:p.y,z:p.z,visibility:p.visibility})):null;
   const mk=r.segmentationMasks&&r.segmentationMasks[0];
-  if(mk){const f=mk.getAsFloat32Array(),w=mk.width,h=mk.height,W=can.width,H=can.height,m={w:W,h:H,d:new Uint8Array(W*H)};
-   for(let y=0;y<H;y++){const sy=Math.min(h-1,Math.floor(y*h/H))*w;for(let x=0;x<W;x++)m.d[y*W+x]=f[sy+Math.min(w-1,Math.floor(x*w/W))]>.5?1:0}mask=m}}
- finally{try{r.close&&r.close()}catch(e){}}return{mask,lm}}
+  if(mk){const f=mk.getAsFloat32Array(),w=mk.width,h=mk.height,W=can.width,H=can.height;soft=new Float32Array(W*H);
+   for(let y=0;y<H;y++){const sy=Math.min(h-1,Math.floor(y*h/H))*w;for(let x=0;x<W;x++)soft[y*W+x]=f[sy+Math.min(w-1,Math.floor(x*w/W))]}}}
+ finally{try{r.close&&r.close()}catch(e){}}return{soft,lm,wl}}
+function avgLm(list){if(!list.length)return null;return list[0].map((_,i)=>{const q=list.map(l=>l[i]);const md=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};return{x:md(q.map(p=>p.x)),y:md(q.map(p=>p.y)),z:md(q.map(p=>p.z||0)),visibility:md(q.map(p=>p.visibility==null?1:p.visibility))}})}
 
 async function toCanvas(file,W,H){const u=URL.createObjectURL(file);const im=new Image();im.src=u;await im.decode();URL.revokeObjectURL(u);
  let w=im.naturalWidth,h=im.naturalHeight;if(!W){const s=Math.min(1,1000/Math.max(w,h));W=Math.round(w*s);H=Math.round(h*s)}
@@ -435,7 +517,7 @@ const idata=c=>c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.w
 
 document.addEventListener('change',e=>{const t=e.target;if(!t.files||!t.files[0])return;
  if(t.dataset.v){const v=t.dataset.v;if(S.demo){S.demo=false;for(const k in S.views)S.views[k]={};S.A=null;S.R=null;S.rings=null;renderAll()}
-  S.views[v].file=t.files[0];S.views[v].mask=null;S.views[v].live=false;$('#vs-'+v).textContent='Photo ajoutée : '+t.files[0].name;
+  S.views[v].file=t.files[0];S.views[v].mask=null;S.Q=null;S.views[v].live=false;S.views[v].cans=null;S.views[v].tilt=null;$('#vs-'+v).textContent='Photo ajoutée : '+t.files[0].name;
   toCanvas(t.files[0]).then(c=>{S.views[v].can=c;drawView(v)}).catch(()=>status('Image illisible.',1))}
  if(t.dataset.bg){S.views[t.dataset.bg].bgfile=t.files[0];$('#vs-'+t.dataset.bg).textContent+=' · décor vide ajouté'}
  t.value=''});
@@ -444,7 +526,9 @@ async function processViews(){let pl=null;
  status('Chargement du moteur de détection…');try{pl=await makePL('IMAGE',true,'full')}catch(e){pl=null}
  try{for(const v of Object.keys(VN)){const V=S.views[v];if(!V.can&&!V.file)continue;status('Analyse de la vue '+VN[v].toLowerCase()+'…');await new Promise(r=>setTimeout(r,40));
    if(!V.can)V.can=await toCanvas(V.file);let m=null;V.lm=null;
-   if(pl){try{const r=stillDetect(pl,V.can);m=r.mask;V.lm=r.lm}catch(e){m=null}}
+   const cans=(V.cans&&V.cans.length?V.cans:[V.can]).filter(c=>c.width===V.can.width&&c.height===V.can.height);
+   if(pl){let acc=null,cnt=0;const lms=[];for(const c of cans){try{const r=stillDetect(pl,c);if(r.soft){if(!acc)acc=new Float32Array(r.soft.length);for(let i=0;i<acc.length;i++)acc[i]+=r.soft[i];cnt++}if(r.lm)lms.push(r.lm)}catch(e){}await new Promise(q=>setTimeout(q,20))}
+    if(acc){m={w:V.can.width,h:V.can.height,d:new Uint8Array(acc.length)};for(let i=0;i<acc.length;i++)m.d[i]=acc[i]/cnt>.5?1:0}V.lm=avgLm(lms)}
    let cov=0;if(m){for(let i=0;i<m.d.length;i+=13)cov+=m.d[i];cov/=m.d.length/13}
    if(!m||cov<.02){const bg=V.bgfile?idata(await toCanvas(V.bgfile,V.can.width,V.can.height)):null;m=BS.segColor(idata(V.can),bg)}else m=BS.clean(m);
    V.mask=m;V.mc=null}}
@@ -461,9 +545,9 @@ function readProf(){S.prof.height=parseFloat(String($('#pH').value).replace(',',
 ['#pH','#pS','#pW'].forEach(s=>$(s).addEventListener('change',()=>{readProf();if(S.A){if(s==='#pH')analyze();else compute()}}));
 
 function analyze(){const H=S.prof.height,A={};
- if(S.views.front.mask)A.F=BS.anaFB(S.views.front.mask,H);if(S.views.back.mask)A.B=BS.anaFB(S.views.back.mask,H);if(S.views.side.mask)A.D=BS.anaSide(S.views.side.mask,H);
- if(!A.F&&!A.B)throw new Error('vue de face ou de dos manquante');S.A=A;S.L=BS.defLevels(A);compute()}
-function compute(){S.R=BS.measure(S.A,S.L,{height:S.prof.height,sex:S.prof.sex,weight:+S.prof.weight||0},S.cal);S.saved=null;buildRings();renderAll()}
+ if(S.views.front.mask)A.F=BS.anaFB(S.views.front.mask,H,S.views.front.lm);if(S.views.back.mask)A.B=BS.anaFB(S.views.back.mask,H,S.views.back.lm);if(S.views.side.mask)A.D=BS.anaSide(S.views.side.mask,H,S.views.side.lm);
+ if(!A.F&&!A.B)throw new Error('vue de face ou de dos manquante');A.Q=S.Q?BS.ring360(S.Q,H):null;S.A=A;S.L=BS.defLevels(A);compute()}
+function compute(){S.R=BS.measure(S.A,S.L,{height:S.prof.height,sex:S.prof.sex,weight:+S.prof.weight||0},S.cal);for(const v of Object.keys(VN)){const t=S.views[v]&&S.views[v].tilt;if(t&&Math.abs(t.r)>2.5)S.R.warn.push('Photo de '+VN[v].toLowerCase()+' prise avec le téléphone penché de '+Math.abs(t.r).toFixed(1).replace('.',',')+'° : la symétrie peut être faussée.')}const lmOk=['front','back'].some(v=>S.A&&(v==='front'?S.A.F:S.A.B)&&(v==='front'?S.A.F:S.A.B).lmUsed);if(S.A&&(S.A.F||S.A.B)&&!lmOk&&!S.demo)S.R.warn.push('Squelette non détecté : les repères sont placés d\'après les proportions moyennes, vérifiez-les.');S.saved=null;buildRings();renderAll()}
 
 /* dessin des vues avec repères */
 function viewX(v){return S.A?(v==='side'?S.A.D:v==='front'?S.A.F:S.A.B):null}
@@ -492,7 +576,8 @@ function buildRings(){const A=S.A;if(!A){S.rings=null;return}const P=A.F||A.B,H=
  for(let h=1;h<H-.5;h+=1.3){const rs=BS.runs(P.m,P.y(h));if(!rs.length)continue;let dd=null,dz=0;
   if(A.D){const r=BS.big(BS.runs(A.D.m,A.D.y(h)));if(r){dd=(r[1]-r[0]+1)/A.D.k;dz=A.D.dir*((r[0]+r[1])/2-A.D.ax0)/A.D.k}}
   const it=rs.map(r=>{const a=(r[1]-r[0]+1)/P.k/2,x=((r[0]+r[1])/2-P.cx)/P.k,tor=r[0]<=P.cx&&P.cx<=r[1],leg=h<S.L.crotch&&Math.abs(x)<.1*H;
-   return{x,a,z:dz,b:tor?(dd?dd/2:a*.75):leg?(dd?Math.min(dd/2,a*1.25):a):a*.9}});
+   let prof=null;if(tor&&A.Q){const q=BS.q360(A.Q,h,'t');if(q&&q.ok){prof=[];for(let i=0;i<24;i++){const t=i/24*6.2832;prof.push(q.wAt(Math.atan2(Math.abs(Math.sin(t)),Math.abs(Math.cos(t)))*180/Math.PI)/2)}}}
+   return{x,a,z:dz,b:tor?(dd?dd/2:a*.75):leg?(dd?Math.min(dd/2,a*1.25):a):a*.9,prof}});
   R.push({h,it,hl:lv.some(l=>Math.abs(l-h)<.65)})}S.rings=R}
 let phi=.5,drag=null,vis=true;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const avc=$('#av');
@@ -500,7 +585,7 @@ function drawAv(){const W=avc.clientWidth,H=avc.clientHeight;if(!W)return;if(avc
  const R=S.rings;if(!R){x.fillStyle='#9db8ae';x.font='500 15px Inter,sans-serif';x.textAlign='center';x.fillText('L\'avatar apparaît après l\'analyse',W/2,H/2);return}
  const Ht=S.prof.height,s=H*.9/Ht,bx=W/2,by=H*.95,c=Math.cos(phi),sn=Math.sin(phi);
  const paths=[[new Path2D(),'rgba(207,227,220,.16)',1],[new Path2D(),'rgba(207,227,220,.72)',1],[new Path2D(),'rgba(242,194,0,.35)',2],[new Path2D(),'#f2c200',2.4]];
- for(const r of R){const py=by-r.h*s;for(const q of r.it){let px0=null,f0=null;for(let i=0;i<=24;i++){const t=i/24*6.2832,X=q.x+q.a*Math.cos(t),Z=q.z+q.b*Math.sin(t),xr=X*c+Z*sn,zr=-X*sn+Z*c,px=bx+xr*s,f=zr>=0;
+ for(const r of R){const py=by-r.h*s;for(const q of r.it){let px0=null,f0=null;for(let i=0;i<=24;i++){const t=i/24*6.2832,rr=q.prof?q.prof[i%24]:null,X=q.x+(rr??q.a)*Math.cos(t),Z=q.z+(rr??q.b)*Math.sin(t),xr=X*c+Z*sn,zr=-X*sn+Z*c,px=bx+xr*s,f=zr>=0;
    if(px0!=null){const p=paths[(r.hl?2:0)+(f&&f0?1:0)][0];p.moveTo(px0,py);p.lineTo(px,py)}px0=px;f0=f}}}
  for(const[p,col,lw]of paths){x.strokeStyle=col;x.lineWidth=lw;x.stroke(p)}}
 function loop(){if(vis&&!drag&&!rm)phi+=.006;if(vis)drawAv();requestAnimationFrame(loop)}
@@ -517,11 +602,11 @@ function renderKF(){const R=S.R,g=id=>R&&R.rows.find(r=>r.id===id);const it=[['w
 function renderTables(){const R=S.R,el=$('#mt');if(!R){el.innerHTML='<p class="mut">Les mesures s\'affichent après l\'analyse.</p>';return}const pv=prevScan();
  const groups=['Tronc','Bras','Jambes','Longueurs','Composition'];
  el.innerHTML=(R.warn.length?`<div class="grp" style="grid-column:1/-1">${R.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}</div>`:'')+
- (S.demo?`<p class="mut small" style="grid-column:1/-1;margin:0">Exemple calculé sur une silhouette de démonstration (175 cm).</p>`:'')+
+ (R.info&&R.info.length?`<p class="small" style="grid-column:1/-1;margin:0">${R.info.map(esc).join('<br>')}</p>`:'')+(S.demo?`<p class="mut small" style="grid-column:1/-1;margin:0">Exemple calculé sur une silhouette de démonstration (175 cm).</p>`:'')+
  groups.map(g=>{const rs=R.rows.filter(r=>r.g===g);if(!rs.length)return'';const cal=g==='Tronc'||g==='Bras'||g==='Jambes';
   return`<div class="grp"><h3>${g}</h3><table class="stack"><thead><tr><th>Zone</th><th class="num">Mesure</th><th class="num">Évol.</th>${cal?'<th class="num">Ruban</th>':''}</tr></thead><tbody>${rs.map(r=>{
    const p=pv&&pv.v[r.id],dl=p!=null&&r.val!=null?r.val-p:null;
-   return`<tr><td>${esc(r.label)}${r.note?`<br><span class="mut small">${esc(r.note)}</span>`:''}${r.cal&&S.cal[r.cal]?` <span class="chip m">calibré</span>`:''}</td><td class="num"><b>${fmt(r.val,r.dec??1)}</b> ${r.unit}</td><td class="num">${dl==null?'<span class="mut small">—</span>':`<span class="dl ${dl>0?'up':'dn'}">${dl>0?'+':''}${fmt(dl,r.dec??1)}</span>`}</td>${cal?`<td class="num"><input class="cal" inputmode="decimal" placeholder="cm" data-cal="${r.cal}" data-raw="${r.raw}" aria-label="Mesure au ruban : ${esc(r.label)}"></td>`:''}</tr>`}).join('')}</tbody></table></div>`}).join('')}
+   return`<tr><td>${esc(r.label)}${r.note?`<br><span class="mut small">${esc(r.note)}</span>`:''}${r.src?` <span class="chip">${r.src}</span>`:''}${r.cal&&S.cal[r.cal]?` <span class="chip m">calibré</span>`:''}</td><td class="num"><b>${fmt(r.val,r.dec??1)}</b> ${r.unit}</td><td class="num">${dl==null?'<span class="mut small">—</span>':`<span class="dl ${dl>0?'up':'dn'}">${dl>0?'+':''}${fmt(dl,r.dec??1)}</span>`}</td>${cal?`<td class="num"><input class="cal" inputmode="decimal" placeholder="cm" data-cal="${r.cal}" data-raw="${r.raw}" aria-label="Mesure au ruban : ${esc(r.label)}"></td>`:''}</tr>`}).join('')}</tbody></table></div>`}).join('')}
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.cal)return;const v=parseFloat(String(t.value).replace(',','.'));if(!(v>0)||!S.A)return;const f=v/parseFloat(t.dataset.raw);if(f>.6&&f<1.6){S.cal[t.dataset.cal]=f;persist();compute();status('Zone « '+t.dataset.cal+' » calibrée (×'+fmt(f,3)+').')}else status('Valeur au ruban trop éloignée de l\'estimation : vérifiez la saisie.',1)});
 $('#rescal').addEventListener('click',()=>{S.cal={};persist();if(S.A)compute();status('Calibrage réinitialisé.')});
 
@@ -538,7 +623,7 @@ function renderPosture(){const R=S.R,el=$('#post'),sv=$('#psvg');if(!R){el.inner
  <line x1="${lx}" y1="20" x2="${lx}" y2="${H-12}" stroke="currentColor" stroke-dasharray="4 5" opacity=".5"/>
  <path d="${pth}" fill="none" stroke="#f2c200" stroke-width="3.5" stroke-linejoin="round"/>
  ${arr(M.yc,'Cervicale',M.fC)}${arr(M.yl,'Lombaire',M.fL)}<circle cx="${lx}" cy="${Yy(M.ya)}" r="5" fill="#f2c200"/><text x="${lx-8}" y="${Yy(M.ya)+4}" font-size="13" text-anchor="end" fill="currentColor">Apex</text>
- <text x="${lx-8}" y="${Yy(M.yb)+4}" font-size="13" text-anchor="end" fill="currentColor">Fessiers</text>`}
+ <text x="${lx-8}" y="${Yy(M.yb)+4}" font-size="13" text-anchor="end" fill="currentColor">Fessiers</text><text x="16" y="${H-14}" font-size="13" fill="currentColor">Cyphose ${fmt(M.kyph,0)}° · Lordose ${fmt(M.lord,0)}°</text>`}
 new ResizeObserver(()=>{if(S.R)renderPosture()}).observe($('#prof'));
 
 /* historique */
@@ -563,7 +648,7 @@ $('#csvb').addEventListener('click',async()=>{const ids=[...new Set(S.hist.flatM
  const ta=$('#csv');ta.value=csv;try{await navigator.clipboard.writeText(csv);status('Historique copié en CSV (séparateur ;).')}catch(e){ta.style.display='block';ta.select();status('Copie bloquée : sélectionnez le texte ci-dessous.',1)}});
 
 function renderAll(){renderKF();renderTables();renderPosture();renderHist();for(const v of Object.keys(VN))drawView(v)}
-function loadDemo(){S.demo=true;for(const v of Object.keys(VN))S.views[v]={mask:BS.synth(v)};const keep=S.prof.height;S.prof.height=175;try{analyze()}catch(e){}S.prof.height=keep;S.R&&(S.saved=null);renderAll()}
+function loadDemo(){S.demo=true;S.Q=null;for(const v of Object.keys(VN))S.views[v]={mask:BS.synth(v)};const keep=S.prof.height;S.prof.height=175;try{analyze()}catch(e){}S.prof.height=keep;S.R&&(S.saved=null);renderAll()}
 $('#demo').addEventListener('click',()=>{loadDemo();location.hash='top'});
 new ResizeObserver(()=>{for(const v of Object.keys(VN))drawView(v)}).observe($('#views'));
 /* ===== Scan en direct : guidage, squelette, capture automatique ===== */
@@ -575,7 +660,10 @@ const IDB={db:null,async open(){if(!this.db)this.db=await new Promise((res,rej)=
  async op(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('shots',mode),r=fn(t.objectStore('shots'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})},
  put(k,v){return this.op('readwrite',s=>s.put(v,k)).catch(()=>{})},get(k){return this.op('readonly',s=>s.get(k)).catch(()=>null)},clear(){return this.op('readwrite',s=>s.clear()).catch(()=>{})}};
 window.addEventListener('deviceorientation',e=>{if(e.beta==null)return;const o=LVS.ori;LVS.ori=o?{b:o.b+(e.beta-o.b)*.12,g:o.g+(e.gamma-o.g)*.12}:{b:e.beta,g:e.gamma}});
-function lSay(t,cls,force){const e=$('#lmsg');if(e.textContent!==t)e.textContent=t;e.className='lbar '+(cls||'');if(!LVS.voice||!t)return;const now=performance.now();
+window.addEventListener('devicemotion',e=>{const g=e.accelerationIncludingGravity;if(!g||g.x==null||g.y==null||g.z==null)return;const ay=Math.abs(g.y);if(ay<3)return;
+ const r=Math.atan2(g.x,ay)*180/Math.PI,p=Math.atan2(g.z,ay)*180/Math.PI,o=LVS.grav;LVS.grav=o?{r:o.r+(r-o.r)*.08,p:o.p+(p-o.p)*.08}:{r,p}});
+function lTilt(){if(LVS.grav)return{r:LVS.grav.r,p:LVS.grav.p,lim:[2.5,8]};if(LVS.ori)return{r:LVS.ori.g,p:LVS.ori.b-90,lim:[8,12]};return null}
+function lSay(t,cls,force,silent){const e=$('#lmsg');if(e.textContent!==t)e.textContent=t;e.className='lbar '+(cls||'');if(silent||!LVS.voice||!t)return;const now=performance.now();
  if(!force&&(t===LVS.last||now-LVS.lastT<3000))return;if(!force&&t===LVS.last&&now-LVS.lastT<8000)return;LVS.last=t;LVS.lastT=now;
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=1.05;speechSynthesis.speak(u)}catch(er){}}
 function beep(f,d){try{const a=LVS.ac||(LVS.ac=new(window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.frequency.value=f||660;g.gain.value=.15;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+(d||.12))}catch(e){}}
@@ -584,7 +672,7 @@ function lFeat(lm,vw,vh){const P={};for(const i of[0,11,12,13,14,15,16,23,24,25,
  const top=P[0].y-.6*Math.max(0,shM.y-P[0].y),bot=Math.max(P[29].y,P[30].y,P[31].y,P[32].y),bh=Math.max(1,bot-top),torso=Math.max(1,hpM.y-shM.y);
  return{P,shM,hpM,anM,top,bot,bh,vw,vh,shR:Math.abs(P[11].x-P[12].x)/torso}}
 function lCheck(F,view){const o=LVS.ori,P=F.P;
- if(o){if(Math.abs(o.b-90)>12)return'Redressez le téléphone à la verticale';if(Math.abs(o.g)>10)return'Le téléphone penche sur le côté'}
+ const tl=lTilt();if(tl){if(Math.abs(tl.p)>tl.lim[1])return'Redressez le téléphone à la verticale';if(Math.abs(tl.r)>tl.lim[0])return'Le téléphone penche sur le côté ('+Math.abs(tl.r).toFixed(1).replace('.',',')+'°)'}
  const feetCut=F.bot>F.vh*.99,headCut=F.top<F.vh*.01;
  if(feetCut&&headCut)return'Reculez : le corps entier doit tenir dans l\'image';if(feetCut)return'Reculez un peu : les pieds sont coupés';if(headCut)return'Reculez un peu : la tête est coupée';
  if(F.bh/F.vh<.42)return'Approchez-vous un peu';
@@ -598,6 +686,57 @@ function lCheck(F,view){const o=LVS.ori,P=F.P;
   const hw=Math.abs(P[23].x-P[24].x),fw=Math.abs(P[27].x-P[28].x);if(fw<.6*hw)return'Écartez les pieds, largeur de hanches';if(fw>2.8*hw)return'Rapprochez un peu les pieds'}
  else{const vs=P[11].v>=P[12].v?[11,15]:[12,16];if(ang(P[vs[0]],P[vs[1]])>25)return'Bras le long du corps'}
  return null}
+/* ===== Scan 360° : tour lent sur soi-même, capture d'une image par tranche d'angle ===== */
+function lFrameMsg(F){const tl=lTilt();if(tl){if(Math.abs(tl.p)>tl.lim[1])return'Redressez le téléphone à la verticale';if(Math.abs(tl.r)>tl.lim[0])return'Le téléphone penche sur le côté ('+Math.abs(tl.r).toFixed(1).replace('.',',')+'°)'}
+ const feetCut=F.bot>F.vh*.99,headCut=F.top<F.vh*.01;if(feetCut||headCut)return'Reculez un peu : '+(feetCut&&headCut?'le corps entier doit tenir dans l\'image':feetCut?'les pieds sont coupés':'la tête est coupée');
+ if(F.bh/F.vh<.42)return'Approchez-vous un peu';const cx=F.hpM.x/F.vw;if(cx<.25||cx>.75)return'Revenez au centre de l\'image';return null}
+function l360(F,phi,now){const Q=LVS.q;
+ if(Q.phase==='prep'){const msg=lCheck(F,'front'),still=LVS.still>=500;if(!msg&&still)LVS.okT=now;
+  if(LVS.cdT&&now-(LVS.okT||0)>900){LVS.cdT=0;LVS.cdN=-1}
+  if(!LVS.cdT){if(msg){lDraw(F,false);lSay(msg);return}if(!still){lDraw(F,true);lSay('Parfait. Ne bougez plus…','ok');return}LVS.cdT=now;LVS.cdN=-1}
+  const el=now-LVS.cdT,n=2-Math.floor(el/1000);if(n!==LVS.cdN){LVS.cdN=n;if(n>0){beep(660);lSay(n===2?'On commence dans deux secondes':'Un','cd',true)}}
+  lDraw(F,true,el/2000);if(el>=2000){LVS.cdT=0;Q.phase='turn';Q.t0=now;Q.lastProg=now;cap360(F,phi??0);lSay('Tournez lentement sur vous-même, par petits pas, avec une pause d\'une seconde à chaque pas. Gardez les bras écartés.','ok',true)}return}
+ const fm=lFrameMsg(F);
+ if(phi!=null){Q.ph=Q.ph==null?phi:Q.ph+(phi-Q.ph)*.4;const p=Q.ph;
+  if(Q.seg%2===0){if(p>=68){Q.seg++}else Q.prog=Math.max(Q.prog,Q.seg*90+p)}else{if(p<=15){Q.seg++}else Q.prog=Math.max(Q.prog,Q.seg*90+(90-p))}
+  if(Q.seg>=4)Q.prog=360}
+ const pct=Math.min(100,Math.round(Q.prog/3.6));if(pct>Q.lastPct){Q.lastPct=pct;Q.lastProg=now}
+ const bin=Math.min(5,Math.floor((Q.ph??0)/15)),key=Math.min(3,Q.seg)+'-'+bin;
+ if(!fm&&LVS.still>=300&&!Q.filled[key]&&Q.recs.length<26&&now-Q.lastCap>600)cap360(F,Q.ph??0);
+ if(Q.prog>=350||Q.recs.length>=26){lDraw(F,true,1);lFinish360();return}
+ let msg=fm||(LVS.still<300?'Tournez doucement… puis pause':'Pause… puis un petit pas de plus');
+ if(!fm&&now-Q.lastProg>12000)msg='Continuez à tourner dans le même sens';
+ lDraw(F,!fm,pct/100);
+ const ms=[25,50,75].find(m=>pct>=m&&!Q.said[m]);if(ms){Q.said[ms]=1;lSay(ms+' % du tour',fm?'':'ok',true)}else lSay(msg+' · '+pct+' %',fm?'':'info',false,true)}
+function cap360(F,phi){const Q=LVS.q,v=$('#lv'),vw=v.videoWidth,vh=v.videoHeight,s=Math.min(1,1000/Math.max(vw,vh)),W=Math.round(vw*s),H=Math.round(vh*s);
+ const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(v,0,0,W,H);
+ const seg=Math.min(3,Q.seg),rec={phi,seg,prog:Q.prog},i=Q.recs.length;Q.recs.push(rec);Q.filled[seg+'-'+Math.min(5,Math.floor(phi/15))]=true;Q.lastCap=performance.now();beep(1200,.04);
+ c.toBlob(b=>{rec.blob=b;if(b)IDB.put('r'+i,{blob:b,phi,seg,prog:rec.prog,t:Date.now()});IDB.put('meta360',{n:Q.recs.length,t:Date.now()});c.width=1;c.height=1},'image/jpeg',.9)}
+async function lFinish360(){if(LVS.q.done)return;LVS.q.done=true;beep(990,.3);lSay('Tour terminé ! Reconstruction en cours.','ok',true);const recs=LVS.q.recs;
+ await new Promise(r=>setTimeout(r,900));let tries=0;while(recs.some(r=>!r.blob)&&tries++<30)await new Promise(r=>setTimeout(r,100));lStop();await process360(recs.filter(r=>r.blob))}
+async function process360(recs){if(!recs||recs.length<6){status('Pas assez d\'images pour la reconstruction 360° (6 minimum) : refaites le tour plus lentement.',1);return}
+ readProf();$('#go').disabled=true;let pl=null;const Q=[];location.hash='scan';
+ try{status('Chargement du moteur de détection…');pl=await makePL('IMAGE',true,'full');
+  for(let i=0;i<recs.length;i++){status('Reconstruction 3D : image '+(i+1)+' sur '+recs.length+'…');await new Promise(q=>setTimeout(q,30));
+   let can,r;try{can=await toCanvas(recs[i].blob);r=stillDetect(pl,can)}catch(e){continue}if(!r.soft)continue;
+   const m={w:can.width,h:can.height,d:new Uint8Array(r.soft.length)};for(let j=0;j<m.d.length;j++)m.d[j]=r.soft[j]>.5?1:0;r.soft=null;
+   const pw=r.wl?BS.phiW(r.wl):null;let rr=null;if(r.lm){const L=r.lm,tl=Math.abs((L[23].y+L[24].y)/2-(L[11].y+L[12].y)/2)*can.height;if(tl>10)rr=Math.abs(L[11].x-L[12].x)*can.width/tl}
+   Q.push({m:BS.clean(m),lm:r.lm,pw,rr,phi:pw??recs[i].phi,seg:recs[i].seg,can})}
+  const rs=Q.map(q=>q.rr).filter(v=>v!=null).sort((a,b)=>a-b),r0=rs.length?rs[Math.floor(rs.length*.9)]:null;
+  if(r0)for(const q of Q){const p2=q.rr!=null?Math.acos(Math.min(1,q.rr/r0))*180/Math.PI:null;q.phi=BS.phiMix(q.pw,p2)??q.phi}}
+ catch(e){status('Moteur de détection indisponible : vérifiez la connexion puis touchez « Reprendre » ci-dessous.',1)}
+ finally{try{pl&&pl.close()}catch(e){}}
+ if(Q.length<6){if(Q.length||!$('#st').classList.contains('err'))status('Reconstruction impossible : silhouettes non détectées. Vérifiez la lumière, le fond et le cadrage.',1);$('#go').disabled=false;return}
+ const pick=(f,better)=>{let b=null;for(const q of Q)if(f(q)&&(!b||better(q,b)))b=q;return b};
+ const front=pick(q=>q.seg===0,(a,b)=>a.phi<b.phi)||Q[0],back=pick(q=>(q.seg===1||q.seg===2)&&q!==front,(a,b)=>a.phi<b.phi),side=pick(q=>q!==front&&q!==back,(a,b)=>a.phi>b.phi);
+ S.demo=false;for(const k in S.views)S.views[k]={};
+ const setV=(v,q)=>{if(q){S.views[v]={can:q.can,mask:q.m,lm:q.lm,live:true};$('#vs-'+v).textContent='Image tirée du scan 360°'}};
+ setV('front',front);if(back&&back.phi<30)setV('back',back);if(side&&side.phi>60)setV('side',side);
+ for(const q of Q)if(q!==front&&q!==back&&q!==side)q.can=null;
+ S.Q=Q.map(q=>({m:q.m,lm:q.lm,phi:q.phi}));
+ try{analyze();status('Scan 360° analysé à partir de '+Q.length+' vues. Vérifiez les repères sous chaque image puis enregistrez le scan.');location.hash='mesures'}
+ catch(e){status('Analyse impossible : '+e.message,1)}
+ $('#go').disabled=false}
 const CONN=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[28,30],[29,31],[30,32],[27,31],[28,32]];
 function lDraw(F,ok,cd){const c=$('#lc'),v=$('#lv'),vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;if(c.width!==vw||c.height!==vh){c.width=vw;c.height=vh}
  const x=c.getContext('2d');x.clearRect(0,0,vw,vh);const u=Math.max(vw,vh)/640;
@@ -605,7 +744,7 @@ function lDraw(F,ok,cd){const c=$('#lc'),v=$('#lv'),vw=v.videoWidth,vh=v.videoHe
  if(F){const P=F.P;x.lineCap='round';x.lineWidth=4*u;x.strokeStyle=ok?'#3fd39a':'#ffffff';x.beginPath();for(const[a,b]of CONN){x.moveTo(P[a].x,P[a].y);x.lineTo(P[b].x,P[b].y)}x.stroke();
   x.fillStyle='#f2c200';for(const i of[0,11,12,13,14,15,16,23,24,25,26,27,28]){x.beginPath();x.arc(P[i].x,P[i].y,5*u,0,7);x.fill()}}
  if(cd!=null){x.strokeStyle='#f2c200';x.lineWidth=12*u;x.beginPath();x.arc(vw/2,vh/2,60*u,-Math.PI/2,-Math.PI/2+Math.min(1,cd)*Math.PI*2);x.stroke()}
- const o=LVS.ori,lev=document.querySelector('.llevel i');if(o){lev.style.transform=`translate(${Math.max(-15,Math.min(15,o.g*.8))}px,${Math.max(-15,Math.min(15,(o.b-90)*.8))}px)`;lev.style.background=Math.abs(o.b-90)<=12&&Math.abs(o.g)<=10?'#3fd39a':'#ff6a4d'}}
+ const tl=lTilt(),lev=$('#llevel');if(tl){const okk=Math.abs(tl.r)<=tl.lim[0]&&Math.abs(tl.p)<=tl.lim[1];lev.textContent=okk?'Niveau ✓':'Niveau '+Math.abs(tl.r).toFixed(1).replace('.',',')+'° · '+Math.round(Math.abs(tl.p))+'°';lev.style.background=okk?'rgba(34,140,96,.9)':'rgba(214,74,46,.9)'}}
 function lSteps(){$('#lsteps').innerHTML=LVS.order.map((v,i)=>`<button data-ls="${i}" class="${LVS.done[v]?'done':''} ${i===LVS.step?'cur':''}">${LVS.done[v]?'✓ ':''}${VN[v]}</button>`).join('')}
 function lLoop(){if(!LVS.on||LVS.paused)return;const t0=performance.now();
  try{lStep(t0);LVS.errs=0}catch(e){if(++LVS.errs>6){LVS.errs=0;lRebuild()}}
@@ -613,24 +752,25 @@ function lLoop(){if(!LVS.on||LVS.paused)return;const t0=performance.now();
 async function lRebuild(){const old=LVS.pl;LVS.pl=null;try{old&&old.close()}catch(e){}try{LVS.pl=await makePL('VIDEO',false,'lite')}catch(e){lSay('Moteur de détection interrompu : fermez et relancez le scan.','',true)}}
 function lStep(now){const v=$('#lv');if(LVS.cap||!LVS.pl||v.readyState<2||!v.videoWidth)return;
  const ts=Math.max(now,LVS.lastTs+1);LVS.lastTs=ts;const r=LVS.pl.detectForVideo(v,ts);
- const lm=r&&r.landmarks&&r.landmarks[0];const F=lm?lFeat(lm,v.videoWidth,v.videoHeight):null;try{r&&r.close&&r.close()}catch(e){}
+ const lm=r&&r.landmarks&&r.landmarks[0];const F=lm?lFeat(lm,v.videoWidth,v.videoHeight):null;const wl=r&&r.worldLandmarks&&r.worldLandmarks[0],phi=wl?BS.phiW(wl):null;try{r&&r.close&&r.close()}catch(e){}
  const dt=Math.min(250,now-(LVS.tPrev||now));LVS.tPrev=now;LVS.lastF=F;
- if(!F){LVS.cdT=0;LVS.prev=null;lDraw(null,false);lSay('Placez-vous devant le téléphone, corps entier visible');return}
+ if(!F){LVS.cdT=0;LVS.prev=null;lDraw(null,false);lSay(LVS.mode==='360'&&LVS.q.phase==='turn'?'Revenez au centre de l\'image':'Placez-vous devant le téléphone, corps entier visible');return}
  const key=[0,11,12,15,16,23,24,27,28];let mv=0;if(LVS.prev)for(const i of key)mv+=Math.hypot(F.P[i].x-LVS.prev[i].x,F.P[i].y-LVS.prev[i].y);
  LVS.prev={};for(const i of key)LVS.prev[i]={x:F.P[i].x,y:F.P[i].y};mv=mv/key.length/F.bh;LVS.still=mv<.012?LVS.still+dt:Math.max(0,LVS.still-dt*2);
+ if(LVS.mode==='360'){const Q=LVS.q;if(Q.phase==='prep')Q.r0=Math.max(Q.r0||0,F.shR);const p2=Q.r0?Math.acos(Math.min(1,F.shR/Q.r0))*180/Math.PI:null;l360(F,BS.phiMix(phi,p2),now);return}
  const view=LVS.order[LVS.step];if(!view){lDraw(F,true);lSay('Les trois photos sont prises. Touchez « Terminer et analyser ».','ok');return}
  const msg=lCheck(F,view),still=LVS.still>=450;if(!msg&&still)LVS.okT=now;
  if(LVS.cdT&&now-(LVS.okT||0)>900){LVS.cdT=0;LVS.cdN=-1}
  if(!LVS.cdT){if(msg){lDraw(F,false);lSay(msg);return}if(!still){lDraw(F,true);lSay('Parfait. Ne bougez plus…','ok');return}LVS.cdT=now;LVS.cdN=-1}
  const el=now-LVS.cdT,n=2-Math.floor(el/1000);
  if(n!==LVS.cdN){LVS.cdN=n;if(n>0){beep(660);lSay(n===2?'Photo dans deux secondes':'Un','cd',true)}}
- lDraw(F,true,el/2000);if(el>=2000){LVS.cdT=0;LVS.cdN=-1;lCapture(view,F)}}
-function lCapture(view,F){LVS.cap=true;
- try{const v=$('#lv'),vw=v.videoWidth,vh=v.videoHeight,s=Math.min(1,1000/Math.max(vw,vh)),W=Math.round(vw*s),H=Math.round(vh*s);
-  const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,W,H);
-  if(S.demo){S.demo=false;for(const k in S.views)S.views[k]={};S.A=null;S.R=null;S.rings=null}
-  S.views[view]={can:c,live:true};$('#vs-'+view).textContent='Photo prise en direct';
-  c.toBlob(b=>{if(b)IDB.put(view,{blob:b,t:Date.now()})},'image/jpeg',.92);
+ lDraw(F,true,el/2000);if(el>=2000){LVS.cdT=0;LVS.cdN=-1;LVS.cap=true;lCapture(view,F)}}
+async function lCapture(view,F){LVS.cap=true;
+ try{const v=$('#lv'),vw=v.videoWidth,vh=v.videoHeight,s=Math.min(1,1000/Math.max(vw,vh)),W=Math.round(vw*s),H=Math.round(vh*s),cans=[];
+  for(let i=0;i<3;i++){const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,W,H);cans.push(c);if(i<2)await new Promise(r=>setTimeout(r,170))}
+  if(S.demo){S.demo=false;for(const k in S.views)S.views[k]={};S.A=null;S.R=null;S.rings=null}S.Q=null;
+  const tl=lTilt();S.views[view]={can:cans[0],cans,live:true,tilt:tl?{r:tl.r,p:tl.p}:null};$('#vs-'+view).textContent='Photo prise en direct (3 images)';
+  Promise.all(cans.map(c=>new Promise(r=>c.toBlob(r,'image/jpeg',.92)))).then(bl=>{if(bl.every(Boolean))IDB.put(view,{blobs:bl,t:Date.now()})});
   if(view==='front'&&F)LVS.frontSign=Math.sign(F.P[11].x-F.P[12].x);
   LVS.done[view]=true;beep(990,.25);const nx=LVS.order.findIndex(q=>!LVS.done[q]);LVS.step=nx<0?3:nx;lSteps();
   lSay(nx<0?'Terminé ! Touchez « Terminer et analyser ».':'Photo de '+VNL[view]+' prise. Maintenant : '+(LVS.order[nx]==='side'?'tournez-vous de profil, bras le long du corps':LVS.order[nx]==='back'?'tournez le dos au téléphone, bras écartés':'face au téléphone, bras écartés'),'ok',true)}
@@ -647,14 +787,15 @@ async function lCam(){if(LVS.stream)LVS.stream.getTracks().forEach(t=>t.stop());
  $('#lcam').textContent='Caméra : '+({user:'avant',environment:'arrière',wide:'grand angle'}[LVS.facing]);
  const mir=LVS.facing==='user';$('#lv').classList.toggle('mir',mir);$('#lc').classList.toggle('mir',mir);
  const v=$('#lv');v.srcObject=LVS.stream;try{await v.play()}catch(e){}LVS.prev=null;LVS.still=0;return true}
-async function lStart(){$('#live').hidden=false;document.body.style.overflow='hidden';
+async function lStart(mode){LVS.mode=mode==='360'?'360':'3';LVS.q={phase:'prep',prog:0,seg:0,ph:null,filled:{},recs:[],lastCap:0,lastPct:0,lastProg:0,said:{},done:false};$('#live').hidden=false;document.body.style.overflow='hidden';
+ try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')DeviceMotionEvent.requestPermission().catch(()=>{})}catch(e){}
  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}
  beep(440,.01);try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}
  try{LVS.wl=await navigator.wakeLock.request('screen')}catch(e){}
- readProf();LVS.done={};LVS.step=0;LVS.frontSign=0;LVS.cdT=0;LVS.paused=false;IDB.clear();lSteps();
+ readProf();S.Q=LVS.mode==='360'?S.Q:null;LVS.done={};LVS.step=0;$('#lsteps').style.display=LVS.mode==='360'?'none':'';LVS.frontSign=0;LVS.cdT=0;LVS.paused=false;IDB.clear();lSteps();
  lSay('Chargement du moteur de détection…','info',true);
  if(!LVS.pl){try{LVS.pl=await makePL('VIDEO',false,'lite')}catch(e){lSay('Moteur de détection indisponible : vérifiez la connexion internet, puis réessayez.','',true);return}}
- if(!await lCam())return;LVS.on=true;LVS.stepT=performance.now();lSay('Téléphone vertical à hauteur de hanches, puis reculez de deux à trois mètres.','info',true);lLoop()}
+ if(!await lCam())return;LVS.on=true;LVS.stepT=performance.now();lSay(LVS.mode==='360'?'Téléphone vertical à hauteur de hanches. Reculez de deux à trois mètres, face au téléphone, bras écartés.':'Téléphone vertical à hauteur de hanches, puis reculez de deux à trois mètres.','info',true);lLoop()}
 function lStop(){LVS.on=false;clearTimeout(LVS.timer);if(LVS.stream)LVS.stream.getTracks().forEach(t=>t.stop());LVS.stream=null;$('#lv').srcObject=null;
  try{LVS.wl&&LVS.wl.release()}catch(e){}LVS.wl=null;try{speechSynthesis.cancel()}catch(e){}try{LVS.pl&&LVS.pl.close()}catch(e){}LVS.pl=null;
  $('#live').hidden=true;document.body.style.overflow=''}
@@ -666,14 +807,18 @@ $('#lclose').addEventListener('click',lStop);
 $('#lcam').addEventListener('click',()=>{LVS.facing=LVS.facing==='user'?'environment':LVS.facing==='environment'&&LVS.wideId?'wide':'user';lCam()});
 $('#lvoice').addEventListener('click',e=>{LVS.voice=!LVS.voice;e.target.textContent='Voix : '+(LVS.voice?'oui':'non');if(!LVS.voice)try{speechSynthesis.cancel()}catch(er){}});
 document.addEventListener('click',e=>{const st=e.target.closest('[data-ls]');if(st){LVS.step=+st.dataset.ls;LVS.done[LVS.order[LVS.step]]=false;LVS.cdT=0;LVS.stepT=performance.now();lSteps()}
- if(e.target.closest('[data-live]')){e.preventDefault();lStart()}});
-$('#lfin').addEventListener('click',async()=>{const any=Object.values(LVS.done).some(Boolean);lStop();
+ if(e.target.closest('[data-live]')){e.preventDefault();lStart(e.target.closest('[data-live]').dataset.live)}});
+$('#lfin').addEventListener('click',async()=>{if(LVS.mode==='360'){const recs=LVS.q.recs;if(recs.length>=6){lFinish360()}else{lStop();status('Tour interrompu : pas assez d\'images (6 minimum).',1)}return}const any=Object.values(LVS.done).some(Boolean);lStop();
  if(any){if(S.views.front.can||S.views.back.can)await runAnalysis();else status('Prenez au moins la vue de face ou de dos pour les mesures.',1)}});
 /* reprise après fermeture de la page */
-(async()=>{try{const got=[];for(const v of['front','side','back']){const x=await IDB.get(v);if(x&&x.blob&&Date.now()-x.t<3*864e5)got.push([v,x])}
- if(!got.length)return;const el=$('#resume');el.hidden=false;el.querySelector('span').textContent='Photos d\'un scan en direct retrouvées ('+got.map(g=>VNL[g[0]]).join(', ')+'). ';
- el.querySelector('[data-r=go]').onclick=async()=>{el.hidden=true;S.demo=false;for(const k in S.views)S.views[k]={};S.A=null;S.R=null;S.rings=null;
-  for(const[v,x]of got){try{S.views[v]={can:await toCanvas(x.blob),live:true};$('#vs-'+v).textContent='Photo du scan en direct'}catch(e){}}renderAll();await runAnalysis()};
+(async()=>{try{const el=$('#resume'),meta=await IDB.get('meta360');
+ if(meta&&meta.n>=6&&Date.now()-meta.t<3*864e5){const recs=[];for(let i=0;i<meta.n;i++){const x=await IDB.get('r'+i);if(x&&x.blob)recs.push(x)}
+  if(recs.length>=6){el.hidden=false;el.querySelector('span').textContent='Images d\'un scan 360° retrouvées ('+recs.length+' vues). ';
+   el.querySelector('[data-r=go]').onclick=async()=>{el.hidden=true;await process360(recs)};el.querySelector('[data-r=no]').onclick=()=>{IDB.clear();el.hidden=true};return}}
+ const got=[];for(const v of['front','side','back']){const x=await IDB.get(v);if(x&&(x.blob||x.blobs)&&Date.now()-x.t<3*864e5)got.push([v,x])}
+ if(!got.length)return;el.hidden=false;el.querySelector('span').textContent='Photos d\'un scan en direct retrouvées ('+got.map(g=>VNL[g[0]]).join(', ')+'). ';
+ el.querySelector('[data-r=go]').onclick=async()=>{el.hidden=true;S.demo=false;S.Q=null;for(const k in S.views)S.views[k]={};S.A=null;S.R=null;S.rings=null;
+  for(const[v,x]of got){try{const bl=x.blobs||[x.blob],cans=[];for(const b of bl)cans.push(await toCanvas(b));S.views[v]={can:cans[0],cans,live:true};$('#vs-'+v).textContent='Photo du scan en direct'}catch(e){}}renderAll();await runAnalysis()};
  el.querySelector('[data-r=no]').onclick=()=>{IDB.clear();el.hidden=true}}catch(e){}})();
 
 loadDemo();requestAnimationFrame(loop);
