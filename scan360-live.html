@@ -70,6 +70,12 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 .status{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .status.err{border-color:var(--coral)}
 .warn{color:var(--coral);font-size:14px;margin:6px 0 0}
+.pick{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.pseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}.pseg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.pseg button.on{background:var(--tape);color:#14231e}
+.pstrip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 4px}
+.pstrip button{flex:none;width:88px;padding:0;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);scroll-snap-align:start;cursor:pointer;overflow:hidden}
+.pstrip img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--line)}.pstrip span{display:block;font-size:12px;padding:3px 0}
+.pstrip .r-front{border-color:var(--tape)}.pstrip .r-side{border-color:#4f8be0}.pstrip .r-back{border-color:var(--coral)}
 @media(max-width:900px){.views{grid-template-columns:minmax(0,1fr)}.prof{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="scan">
@@ -82,6 +88,12 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
    <div><label for="pW">Poids (kg, option)</label><input id="pW" inputmode="decimal" placeholder="ex. 78"></div>
   </div>
   <div class="views" id="views"></div>
+  <div class="pick" id="pick" hidden>
+   <h3>Images du scan 360°</h3>
+   <p class="mut small" style="margin:4px 0 10px">Les vues de face, de profil et de dos ont été choisies automatiquement. Pour corriger : choisissez la vue, puis touchez l'image qui convient. Les mesures sont recalculées aussitôt.</p>
+   <div class="pseg"><button data-pr="front" class="on">Face</button><button data-pr="side">Profil</button><button data-pr="back">Dos</button></div>
+   <div class="pstrip" id="pstrip"></div>
+  </div>
   <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
    <button class="btn pri" data-live="360">Scan 360° (recommandé)</button>
    <button class="btn" data-live="scan">Scan 3 photos</button>
@@ -525,7 +537,7 @@ const idata=c=>c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.w
 
 document.addEventListener('change',e=>{const t=e.target;if(!t.files||!t.files[0])return;
  if(t.dataset.v){const v=t.dataset.v;if(S.demo){S.demo=false;for(const k in S.views)S.views[k]={};S.A=null;S.R=null;S.rings=null;renderAll()}
-  S.views[v].file=t.files[0];S.views[v].mask=null;S.Q=null;S.views[v].live=false;S.views[v].cans=null;S.views[v].tilt=null;$('#vs-'+v).textContent='Photo ajoutée : '+t.files[0].name;
+  S.views[v].file=t.files[0];S.views[v].mask=null;S.Q=null;renderPick();S.views[v].live=false;S.views[v].cans=null;S.views[v].tilt=null;$('#vs-'+v).textContent='Photo ajoutée : '+t.files[0].name;
   toCanvas(t.files[0]).then(c=>{S.views[v].can=c;drawView(v)}).catch(()=>status('Image illisible.',1))}
  if(t.dataset.bg){S.views[t.dataset.bg].bgfile=t.files[0];$('#vs-'+t.dataset.bg).textContent+=' · décor vide ajouté'}
  t.value=''});
@@ -554,7 +566,7 @@ function readProf(){S.prof.height=parseFloat(String($('#pH').value).replace(',',
 
 function analyze(){const H=S.prof.height,A={};
  if(S.views.front.mask)A.F=BS.anaFB(S.views.front.mask,H,S.views.front.lm);if(S.views.back.mask)A.B=BS.anaFB(S.views.back.mask,H,S.views.back.lm);if(S.views.side.mask)A.D=BS.anaSide(S.views.side.mask,H,S.views.side.lm);
- if(!A.F&&!A.B)throw new Error('vue de face ou de dos manquante');A.Q=S.Q?BS.ring360(S.Q,H):null;S.A=A;S.L=BS.defLevels(A);compute()}
+ if(!A.F&&!A.B)throw new Error('vue de face ou de dos manquante');A.Q=S.Q?BS.ring360(S.Q.filter(q=>q.use!==false),H):null;S.A=A;S.L=BS.defLevels(A);compute()}
 function compute(){S.R=BS.measure(S.A,S.L,{height:S.prof.height,sex:S.prof.sex,weight:+S.prof.weight||0},S.cal);for(const v of Object.keys(VN)){const t=S.views[v]&&S.views[v].tilt;if(t&&Math.abs(t.r)>2.5)S.R.warn.push('Photo de '+VN[v].toLowerCase()+' prise avec le téléphone penché de '+Math.abs(t.r).toFixed(1).replace('.',',')+'° : la symétrie peut être faussée.')}const lmOk=['front','back'].some(v=>S.A&&(v==='front'?S.A.F:S.A.B)&&(v==='front'?S.A.F:S.A.B).lmUsed);if(S.A&&(S.A.F||S.A.B)&&!lmOk&&!S.demo)S.R.warn.push('Squelette non détecté : les repères sont placés d\'après les proportions moyennes, vérifiez-les.');S.saved=null;buildRings();renderAll()}
 
 /* dessin des vues avec repères */
@@ -689,7 +701,7 @@ $('#csvb').addEventListener('click',async()=>{const ids=[...new Set(S.hist.flatM
  const ta=$('#csv');ta.value=csv;try{await navigator.clipboard.writeText(csv);status('Historique copié en CSV (séparateur ;).')}catch(e){ta.style.display='block';ta.select();status('Copie bloquée : sélectionnez le texte ci-dessous.',1)}});
 
 function renderAll(){renderKF();renderTables();renderPosture();renderHist();for(const v of Object.keys(VN))drawView(v)}
-function loadDemo(){S.demo=true;S.Q=null;for(const v of Object.keys(VN))S.views[v]={mask:BS.synth(v)};const keep=S.prof.height;S.prof.height=175;try{analyze()}catch(e){}S.prof.height=keep;S.R&&(S.saved=null);renderAll()}
+function loadDemo(){S.demo=true;S.Q=null;try{renderPick()}catch(e){}for(const v of Object.keys(VN))S.views[v]={mask:BS.synth(v)};const keep=S.prof.height;S.prof.height=175;try{analyze()}catch(e){}S.prof.height=keep;S.R&&(S.saved=null);renderAll()}
 $('#demo').addEventListener('click',()=>{loadDemo();location.hash='top'});
 new ResizeObserver(()=>{for(const v of Object.keys(VN))drawView(v)}).observe($('#views'));
 /* ===== Scan en direct : guidage, squelette, capture automatique ===== */
@@ -749,6 +761,23 @@ function cap360(j){const Q=LVS.q,v=$('#lv'),vw=v.videoWidth,vh=v.videoHeight;if(
  c.toBlob(b=>{rec.blob=b;if(b)IDB.put('r'+j,{blob:b,j,t:Date.now()});IDB.put('meta360',{n:Q.recs.length,t:Date.now()});c.width=1;c.height=1},'image/jpeg',.9)}
 async function lFinish360(){if(LVS.q.done)return;LVS.q.done=true;beep(990,.3);lSay('Tour terminé ! Reconstruction en cours.','ok',true);const recs=LVS.q.recs;
  await new Promise(r=>setTimeout(r,900));let tries=0;while(recs.some(r=>!r.blob)&&tries++<30)await new Promise(r=>setTimeout(r,100));lStop();await process360(recs.filter(r=>r.blob))}
+function pickAuto(Q){const p90=k=>{const a=Q.map(q=>q[k]).filter(v=>v!=null).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length*.9)]:null},r0=p90('rr'),r0h=p90('rh');
+ const tws=Q.map(q=>BS.torsoW(q.m)).filter(v=>v!=null).sort((a,b)=>a-b),twMax=tws.length?tws[Math.floor(tws.length*.9)]:1;
+ for(const q of Q){const p2=BS.phi2D(q.rr,q.rh,r0,r0h);q.tw=BS.torsoW(q.m);
+  const fr2=p2==null?null:1-p2/90,frW=q.tw?Math.min(1,q.tw/twMax):null;q.frontal=fr2!=null&&frW!=null?(fr2+frW)/2:(fr2??frW??0);
+  const z=q.fz==null?0:Math.max(-1,Math.min(1,q.fz/.06)),v=q.fv==null?0:(q.fv-.5)*2,c=Math.cos((q.yaw||0)*Math.PI/180);
+  q.facing=.45*z+.35*v+.2*c}
+ const best=(pool,sc)=>pool.reduce((b,q)=>!b||sc(q)>sc(b)?q:b,null);
+ const front=best(Q,q=>q.frontal+.6*q.facing),back=best(Q.filter(q=>q!==front),q=>q.frontal-.6*q.facing),side=best(Q.filter(q=>q!==front&&q!==back),q=>-(q.frontal));
+ Q.sel={front,back:back&&back.facing<front.facing?back:null,side}}
+const PR={front:'Face',side:'Profil',back:'Dos'};let pickRole='front';
+function renderPick(){const el=$('#pick');if(!S.Q||!S.Q.length||S.demo){el.hidden=true;return}el.hidden=false;
+ document.querySelectorAll('[data-pr]').forEach(b=>b.classList.toggle('on',b.dataset.pr===pickRole));
+ $('#pstrip').innerHTML=S.Q.map((q,i)=>{if(!q.url&&q.blob)q.url=URL.createObjectURL(q.blob);return`<button data-pi="${i}" class="${q.role?'r-'+q.role:''}" aria-label="Image ${i+1}${q.role?', '+PR[q.role]:''}"><img src="${q.url||''}" alt="" loading="lazy"><span>${i+1}${q.role?' · <b>'+PR[q.role]+'</b>':''}</span></button>`}).join('')}
+document.addEventListener('click',async e=>{const r=e.target.closest('[data-pr]');if(r){pickRole=r.dataset.pr;renderPick();return}
+ const b=e.target.closest('[data-pi]');if(!b||!S.Q)return;const q=S.Q[+b.dataset.pi];if(!q||!q.blob)return;
+ try{for(const o of S.Q)if(o.role===pickRole)o.role=null;q.role=pickRole;S.views[pickRole]={can:await toCanvas(q.blob),mask:q.m,lm:q.lm,live:true};$('#vs-'+pickRole).textContent='Image n°'+(+b.dataset.pi+1)+' du scan 360° (choisie)';
+  renderPick();analyze();status('Vue '+PR[pickRole].toLowerCase()+' remplacée par l\'image n°'+(+b.dataset.pi+1)+'. Mesures recalculées.')}catch(er){status('Impossible d\'utiliser cette image : '+er.message,1)}});
 async function process360(recs){recs=(recs||[]).filter(r=>r&&r.blob).sort((a,b)=>(a.j??0)-(b.j??0));
  if(recs.length<8){status('Pas assez d\'images pour la reconstruction 360° (8 minimum) : refaites le tour.',1);return}
  readProf();$('#go').disabled=true;let pl=null;const Q=[];location.hash='scan';
@@ -756,20 +785,24 @@ async function process360(recs){recs=(recs||[]).filter(r=>r&&r.blob).sort((a,b)=
   for(let i=0;i<recs.length;i++){status('Reconstruction 3D : image '+(i+1)+' sur '+recs.length+'…');await new Promise(q=>setTimeout(q,30));
    let can,r;try{can=await toCanvas(recs[i].blob);r=stillDetect(pl,can)}catch(e){continue}if(!r.soft)continue;
    const m={w:can.width,h:can.height,d:new Uint8Array(r.soft.length)};for(let k=0;k<m.d.length;k++)m.d[k]=r.soft[k]>.5?1:0;r.soft=null;
-   const mm=BS.clean(m),bb=BS.bbox(mm);if(bb.top<0||bb.bot-bb.top<mm.h*.4)continue;Q.push({m:mm,lm:r.lm,j:recs[i].j??i,can})}}
+   const mm=BS.clean(m),bb=BS.bbox(mm);if(bb.top<0||bb.bot-bb.top<mm.h*.4)continue;const L=r.lm,w=r.wl;let rr=null,rh=null,fz=null,fv=null;
+   if(L){const tl=Math.abs((L[23].y+L[24].y)/2-(L[11].y+L[12].y)/2)*can.height;if(tl>10){rr=Math.abs(L[11].x-L[12].x)*can.width/tl;rh=Math.abs(L[23].x-L[24].x)*can.width/tl}
+    const vv=i=>L[i].visibility==null?.5:L[i].visibility;fv=(vv(0)+vv(2)+vv(5)+vv(9)+vv(10))/5}
+   if(w)fz=(w[7].z+w[8].z)/2-w[0].z;
+   Q.push({m:mm,lm:L,j:recs[i].j??i,can,blob:recs[i].blob,rr,rh,fz,fv})}}
  catch(e){status('Moteur de détection indisponible : vérifiez la connexion puis touchez « Analyser ces photos » ci-dessous.',1)}
  finally{try{pl&&pl.close()}catch(e){}}
  if(Q.length<8){if(!$('#st').classList.contains('err'))status('Reconstruction impossible : silhouettes non détectées. Vérifiez la lumière, le fond et le cadrage.',1);$('#go').disabled=false;return}
  const n=Math.max(...Q.map(q=>q.j))+1,W=new Array(n).fill(null);for(const q of Q)W[q.j]=BS.torsoW(q.m);
  const T=BS.turnAngles(W,n);
  for(const q of Q){const y=T.yaw[q.j],a=((y%180)+180)%180;q.yaw=y;q.phi=a<=90?a:180-a}
- const near=(target,pool)=>{let b=null;for(const q of pool)if(!b||Math.abs(q.yaw-target)<Math.abs(b.yaw-target))b=q;return b};
- const front=near(0,Q),back=near(180,Q.filter(q=>q!==front)),s1=near(90,Q),s2=near(270,Q),tw=q=>q?BS.torsoW(q.m)??1:1,side=[s1,s2].filter(q=>q&&q!==front&&q!==back).sort((a,b)=>tw(a)-tw(b))[0];
+ pickAuto(Q);const{front,back,side}=Q.sel;
  S.demo=false;for(const k in S.views)S.views[k]={};
  const setV=(v,q)=>{if(q){S.views[v]={can:q.can,mask:q.m,lm:q.lm,live:true};$('#vs-'+v).textContent='Image tirée du scan 360°'}};
- setV('front',front);if(back&&Math.abs(back.yaw-180)<25)setV('back',back);if(side)setV('side',side);
+ setV('front',front);if(back)setV('back',back);if(side)setV('side',side);
  for(const q of Q)if(q!==front&&q!==back&&q!==side)q.can=null;
- S.Q=Q.filter(q=>q.yaw<=372).map(q=>({m:q.m,lm:q.lm,phi:q.phi}));S.turn={P:T.P,corr:T.corr,n:Q.length};
+ for(const q of Q){q.use=q.yaw<=372;q.role=q===front?'front':q===back?'back':q===side?'side':null;delete q.can}
+ S.Q=Q;S.turn={P:T.P,corr:T.corr,n:Q.length};renderPick();
  try{analyze();status('Scan 360° analysé à partir de '+Q.length+' vues (demi-tour estimé en '+T.P+' pas'+(T.corr>.2?'':', rythme supposé régulier')+'). Vérifiez les repères puis enregistrez le scan.');location.hash='mesures'}
  catch(e){status('Analyse impossible : '+e.message,1)}
  $('#go').disabled=false}
