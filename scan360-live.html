@@ -52,7 +52,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
    <h1>Scan corporel 360</h1>
    <p>Trois photos au téléphone (face, profil, dos) donnent 22 tours de mensuration, les longueurs, les mesures du dos et des indicateurs de posture. Les photos restent sur votre appareil.</p>
    <div class="kf" id="kf"></div>
-   <nav class="nav"><a href="#scan" data-live="360">Scan 360°</a><a href="#scan">Scan par photos</a><a href="#mesures">Mesures</a><a href="#dos">Dos et posture</a><a href="#historique">Historique</a></nav>
+   <nav class="nav"><a href="#scan" data-live="360">Scan 360°</a><a href="#scan">Scan par photos</a><a href="#mesures">Mesures</a><a href="#proportions">Proportions</a><a href="#bilan">Bilan</a><a href="#dos">Dos et posture</a><a href="#historique">Historique</a></nav>
   </div>
   <div class="av" id="avbox"><canvas id="av" aria-label="Avatar 3D construit à partir des photos"></canvas><span class="tag" id="avtag">Exemple de démonstration</span><span class="hint">Glissez pour tourner</span></div>
  </div>
@@ -131,6 +131,36 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:900px){.dos{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.aeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.aeg .sc{font:800 30px Archivo,sans-serif;line-height:1}.aeg .sc small{font:500 13px Inter,sans-serif;color:var(--mut);margin-left:6px}
+.dv{position:relative;height:8px;border-radius:4px;background:var(--line);margin-top:5px;min-width:60px}.dv i{position:absolute;top:-3px;width:4px;height:14px;border-radius:2px;background:var(--ink)}.dv b{position:absolute;left:50%;top:-4px;width:2px;height:16px;background:var(--tape)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+@media(max-width:1000px){.aeg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="proportions" style="padding-top:0">
+ <div class="wrap">
+  <h2>Proportions</h2>
+  <p class="mut small">Comparaison de vos mesures avec trois références classiques de l'esthétique corporelle : le nombre d'or (1,618), les ratios de musculation de Steve Reeves et les mensurations « réalistes » de John McCallum, calculées à partir du tour de poignet. Ce sont des idéaux esthétiques masculins des années 1950-60, pas des normes de santé. Pour des résultats fiables, calibrez au mètre ruban le poignet, la cheville et le genou : une erreur de 1 cm au poignet décale la cible de poitrine de 6,5 cm.</p>
+  <div class="aeg" id="ae"></div>
+ </div>
+</section>
+
+<style>
+.bil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.bl{list-style:none;margin:6px 0 0;padding:0}.bl li{padding:8px 0 8px 14px;border-bottom:1px solid var(--line);position:relative}.bl li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%}
+.bl.ok li::before{background:var(--ok)}.bl.h li::before{background:var(--coral)}
+.pri{margin:6px 0 0;padding-left:22px}.pri li{padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.bil{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="bilan" style="padding-top:0">
+ <div class="wrap">
+  <h2>Bilan musculation</h2>
+  <p class="mut small">Vos points forts et vos points faibles d'après les proportions, la symétrie droite/gauche et la posture, avec les zones à travailler en priorité.</p>
+  <div class="bil" id="bil"></div>
+ </div>
+</section>
+
 <section class="band" id="dos" style="padding-top:0">
  <div class="wrap">
   <h2>Dos et posture</h2>
@@ -298,7 +328,7 @@ function anaFB(m,H,lm){const{top,bot}=bbox(m);if(top<0||bot-top<m.h*.4)throw new
  const calf=knY!=null&&anY!=null&&anY-knY>.12*Hp?argm(...cl(knY+.15*(anY-knY),knY+.55*(anY-knY)),lwa,1):argm(bot-R(.23*Hp),bot-R(.13*Hp),lwa,1);
  const ankle=anY!=null?argm(...cl(anY-.06*Hp,anY-.008*Hp),lwa,0):argm(bot-R(.10*Hp),bot-R(.045*Hp),lwa,0);
  const L={neck:hh(neckY),c7:hh(nb),armpit:hh(ax),chest:hh(chest),waist:hh(waist),hip:hh(hip),crotch:hh(cr),knee:hh(knee),calf:hh(calf),ankle:hh(ankle)};
- L.underbust=L.chest-.04*H;L.abdomen=L.waist-.35*(L.waist-L.hip);L.thighTop=L.crotch-.02*H;L.thighMid=(L.thighTop+L.knee)/2;
+ L.underbust=L.chest-.04*H;L.abdomen=L.waist-.35*(L.waist-L.hip);L.thighTop=L.crotch-.02*H;L.thighMid=(L.thighTop+L.knee)/2;L.shoulder=hh(ySh);
  X.lv=L;
  let laL=null,laR=null;if(ok(11,13,15,12,14,16)){const A1={sh:L_(11),el:L_(13),wr:L_(15)},A2={sh:L_(12),el:L_(14),wr:L_(16)};if(A1.sh.x<A2.sh.x){laL=A1;laR=A2}else{laL=A2;laR=A1}}
  X.armL=arm(X,-1,laL);X.armR=arm(X,1,laR);
@@ -419,7 +449,7 @@ function synth(v){const w=560,h=1000,m=mk(w,h),cx=280;
   prof([[560,-58,50],[640,-48,44],[715,-36,36],[790,-42,34],[850,-32,26],[905,-22,20],[945,-20,20]],cx);el(cx+28,975,62,18)}
  return m}
 
-const ZONES=[['neck','Cou','t',1.0,.95],['chest','Poitrine','t',1.03,.72],['underbust','Thorax bas (sous-poitrine)','t',1.03,.70],['waist','Taille','t',1.02,.72],['abdomen','Ventre (nombril)','t',1.02,.78],['hip','Hanches (fessiers)','t',1.02,.78],
+const ZONES=[['neck','Cou','t',1.0,.95],['shoulder','Tour d\'épaules','t',1.0,.55],['chest','Poitrine','t',1.03,.72],['underbust','Thorax bas (sous-poitrine)','t',1.03,.70],['waist','Taille','t',1.02,.72],['abdomen','Ventre (nombril)','t',1.02,.78],['hip','Hanches (fessiers)','t',1.02,.78],
  ['thighTop','Cuisse haute','l',1,1],['thighMid','Mi-cuisse','l',1,1],['knee','Genou','l',1,1],['calf','Mollet','l',1,1.1],['ankle','Cheville','l',1,1.15],
  ['biceps','Bras (biceps)','a',1,.95],['forearm','Avant-bras','a',1,.85],['wrist','Poignet','a',1,.7]];
 
@@ -486,7 +516,28 @@ function measure(A,L,pr,cal){const H=pr.height,rows=[],warn=[];
   else{const q=(C.abdomen||C.waist)-C.neck;if(q>0)bf=495/(1.0324-.19077*Math.log10(q)+.15456*Math.log10(H))-450}}
  if(bf!=null&&isFinite(bf)){bf=Math.max(3,Math.min(60,bf));add('Composition','bf','Masse grasse (formule US Navy)',bf,'%')}
  if(wt){add('Composition','bmi','IMC',wt/(H/100)**2,'');if(bf!=null){add('Composition','fat','Masse grasse',wt*bf/100,'kg');add('Composition','lean','Masse maigre',wt*(1-bf/100),'kg')}}
- return{rows,warn:[...new Set(warn)],info,SM,C}}
+ /* proportions esthétiques */
+ const a2=(x,y)=>x&&y?(x+y)/2:(x||y||null),M={wrist:a2(C.wristD,C.wristG),arm:a2(C.bicepsD,C.bicepsG),fore:a2(C.forearmD,C.forearmG),thigh:a2(C.thighTopD,C.thighTopG),calf:a2(C.calfD,C.calfG),knee:a2(C.kneeD,C.kneeG),ankle:a2(C.ankleD,C.ankleG),chest:C.chest,waist:C.waist,hip:C.hip,neck:C.neck,sh:C.shoulder};
+ const AE=[],ar=(g,id,label,val,target,unit,note,lb)=>{if(!(val>0)||!(target>0))return;const dev=(val/target-1)*100;AE.push({g,id,label,val,target,unit,dev,note,lb});rows.push({g:'Proportions',id:'pr_'+id,label:g+' : '+label,val,unit:unit||'',note:'cible '+(+target.toFixed(unit?1:3))+(unit?' '+unit:'')+', écart '+(dev>0?'+':'')+dev.toFixed(1)+' %'})};
+ const PHI=1.618;
+ ar('Nombre d\'or','adonis','Tour d\'épaules / tour de taille (indice d\'Adonis)',M.sh/M.waist,PHI,'','tour d\'épaules estimé bras écartés');
+ ar('Nombre d\'or','chwa','Poitrine / taille',M.chest/M.waist,PHI,'','variante sur la poitrine');
+ if(L.abdomen>0)ar('Nombre d\'or','navel','Stature / hauteur du nombril',H/L.abdomen,PHI,'','proportion classique (Vitruve, Léonard de Vinci)');
+ ar('Musculation','vtap','Poitrine / taille (V-taper)',M.chest/M.waist,1.4,'');
+ ar('Musculation','armwr','Bras / poignet (Reeves)',M.arm/M.wrist,2.52,'','bras mesuré relâché, la formule vise un bras contracté');
+ ar('Musculation','calfan','Mollet / cheville (Reeves)',M.calf/M.ankle,1.92,'');
+ ar('Musculation','thkn','Cuisse / genou (Reeves)',M.thigh/M.knee,1.75,'');
+ const pel=C.abdomen||M.hip;ar('Musculation','chhip','Poitrine / bassin (Reeves)',M.chest/pel,1.48,'','bassin mesuré au niveau de la ceinture');
+ ar('Musculation','wahip','Taille / bassin (Reeves)',M.waist/pel,.86,'','plus bas = plus affiné',true);
+ ar('Musculation','thch','Cuisse / poitrine (Reeves : moitié)',M.thigh/M.chest,.5,'');
+ ar('Musculation','wane','Taille / cou (Reeves : double)',M.waist/M.neck,2,'','plus bas = plus affiné',true);
+ ar('Musculation','armne','Bras / cou (Reeves : égaux)',M.arm/M.neck,1,'');
+ ar('Musculation','calfne','Mollet / cou (Reeves : égaux)',M.calf/M.neck,1,'');
+ if(M.wrist){const T=6.5*M.wrist;
+  ar('McCallum','chest','Poitrine (6,5 × poignet)',M.chest,T,'cm');ar('McCallum','hip','Hanches (85 % poitrine)',M.hip,.85*T,'cm','',true);ar('McCallum','waist','Taille (70 % poitrine)',M.waist,.7*T,'cm','',true);
+  ar('McCallum','thigh','Cuisse (53 % poitrine)',M.thigh,.53*T,'cm');ar('McCallum','neck','Cou (37 % poitrine)',M.neck,.37*T,'cm');ar('McCallum','arm','Bras (36 % poitrine)',M.arm,.36*T,'cm','formule pour bras contracté');
+  ar('McCallum','calf','Mollet (34 % poitrine)',M.calf,.34*T,'cm');ar('McCallum','fore','Avant-bras (29 % poitrine)',M.fore,.29*T,'cm')}
+ return{rows,warn:[...new Set(warn)],info,SM,C,AE,M}}
 
 Object.assign(BS,{bbox,torsoW,turnAngles,phi2D,phiMix,phiW,ring360,q360,lmPx,runs,bbox,clean,segColor,anaFB,anaSide,sideMetrics,synth,defLevels,measure,ell,big,pickC,ZONES,median});
 })();
@@ -497,7 +548,7 @@ Object.assign(BS,{bbox,torsoW,turnAngles,phi2D,phiMix,phiW,ring360,q360,lmPx,run
 const $=s=>document.querySelector(s),dpr=Math.min(2,window.devicePixelRatio||1);
 const VN={front:'Face',side:'Profil',back:'Dos'};
 const VH={front:'Debout, pieds à largeur de hanches, bras écartés à 30–45°, paumes vers l\'avant.',side:'Tourné de côté, pieds joints, bras le long du corps (sans les reculer), regard droit devant, cheveux attachés.',back:'De dos, même pose que de face. Dégagez la nuque.'};
-const LV=[['neck','Cou'],['c7','Nuque'],['armpit','Aisselles'],['chest','Poitrine'],['underbust','Thorax bas'],['waist','Taille'],['abdomen','Ventre'],['hip','Hanches'],['crotch','Fourche'],['thighTop','Cuisse'],['thighMid','Mi-cuisse'],['knee','Genou'],['calf','Mollet'],['ankle','Cheville']];
+const LV=[['neck','Cou'],['c7','Nuque'],['shoulder','Épaules'],['armpit','Aisselles'],['chest','Poitrine'],['underbust','Thorax bas'],['waist','Taille'],['abdomen','Ventre'],['hip','Hanches'],['crotch','Fourche'],['thighTop','Cuisse'],['thighMid','Mi-cuisse'],['knee','Genou'],['calf','Mollet'],['ankle','Cheville']];
 const S={views:{front:{},side:{},back:{}},A:null,L:null,R:null,demo:true,adj:{},prof:{height:175,sex:'h',weight:''},cal:{},hist:[],saved:null,rings:null};
 const KEY='scan360.v1';
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){Object.assign(S.prof,j.prof||{});S.cal=j.cal||{};S.hist=j.hist||[]}}catch(e){}
@@ -646,6 +697,49 @@ function renderPosture(){const R=S.R,el=$('#post'),sv=$('#psvg');if(!R){el.inner
  <text x="${lx-8}" y="${Yy(M.yb)+4}" font-size="13" text-anchor="end" fill="currentColor">Fessiers</text><text x="16" y="${H-14}" font-size="13" fill="currentColor">Cyphose ${fmt(M.kyph,0)}° · Lordose ${fmt(M.lord,0)}°</text>`}
 new ResizeObserver(()=>{if(S.R)renderPosture()}).observe($('#prof'));
 
+/* proportions */
+function renderAE(){const el=$('#ae'),R=S.R;if(!R||!R.AE||!R.AE.length){el.innerHTML='<p class="mut">Les proportions s\'affichent après l\'analyse.</p>';return}
+ const G=[['Nombre d\'or','Nombre d\'or','Rapports visés : 1,618'],['Musculation','Ratios de musculation','Steve Reeves et V-taper classique'],['McCallum','Méthode John McCallum','Cibles calculées depuis votre poignet ('+fmt(R.M.wrist)+' cm)']];
+ el.innerHTML=(S.prof.sex==='f'?'<p class="warn" style="grid-column:1/-1">Ces formules ont été établies pour des physiques masculins : à lire comme repères indicatifs.</p>':'')+G.map(([k,t,sub])=>{const q=R.AE.filter(a=>a.g===k);if(!q.length)return'';
+  const sc=Math.max(0,Math.round(100-q.reduce((s,a)=>s+Math.min(40,a.lb&&a.dev<0?0:Math.abs(a.dev)),0)/q.length*2));
+  return`<div class="grp"><h3>${t}</h3><p class="mut small" style="margin:2px 0 8px">${esc(sub)}</p><div class="sc">${sc}<small>/ 100 d'harmonie</small></div>
+  <table class="stack"><thead><tr><th>Rapport</th><th class="num">Vous</th><th class="num">Cible</th><th class="num">Écart</th></tr></thead><tbody>${q.map(a=>{const good=a.lb&&a.dev<0,ad=Math.abs(a.dev),cl=good||ad<5?'ok':ad<12?'m':'h',d=a.unit?1:2,pos=50+Math.max(-48,Math.min(48,a.dev*1.6));
+   return`<tr><td>${esc(a.label)}${a.note?`<br><span class="mut small">${esc(a.note)}</span>`:''}<div class="dv" aria-hidden="true"><b></b><i style="left:calc(${pos}% - 2px)"></i></div></td><td class="num"><b>${fmt(a.val,d)}</b>${a.unit?' '+a.unit:''}</td><td class="num">${fmt(a.target,d)}${a.unit?' '+a.unit:''}</td><td class="num"><span class="chip ${cl}">${a.dev>0?'+':''}${fmt(a.dev,0)} %</span></td></tr>`}).join('')}</tbody></table></div>`}).join('')}
+/* ===== Bilan musculation : points forts, points faibles, zones à cibler ===== */
+const ZB=[
+ {k:'sh',n:'Épaules (largeur)',ids:['adonis'],mu:'deltoïdes, surtout le faisceau latéral',ex:'élévations latérales, développé militaire, tirage menton prise large'},
+ {k:'up',n:'Haut du corps (V-taper)',ids:['vtap','chwa'],mu:'grand dorsal, pectoraux',ex:'tractions, tirage vertical, rowing, développé incliné'},
+ {k:'ch',n:'Poitrine et dos (tour de poitrine)',ids:['mc_chest','chhip'],mu:'pectoraux, grand dorsal, grand rond',ex:'développé couché et incliné, dips, rowing, tractions'},
+ {k:'ar',n:'Bras',ids:['armwr','armne','mc_arm'],mu:'biceps, triceps, brachial',ex:'curls (barre, marteau), dips, extensions triceps, développé prise serrée'},
+ {k:'fa',n:'Avant-bras',ids:['mc_fore'],mu:'fléchisseurs et extenseurs du poignet, brachio-radial',ex:'curls marteau, curls poignets, marche du fermier, suspensions à la barre'},
+ {k:'th',n:'Cuisses',ids:['thkn','mc_thigh'],mu:'quadriceps, ischio-jambiers, adducteurs',ex:'squat, presse, fentes, soulevé de terre jambes tendues'},
+ {k:'ca',n:'Mollets',ids:['calfan','calfne','mc_calf'],mu:'gastrocnémiens, soléaire',ex:'extensions mollets debout (jambes tendues) et assis (genoux fléchis)'},
+ {k:'ne',n:'Cou',ids:['mc_neck'],mu:'trapèzes supérieurs, muscles du cou',ex:'shrugs, renforcement du cou avec résistance légère et progressive'},
+ {k:'wa',n:'Tour de taille',ids:['wahip','wane','mc_waist'],lb:true,mu:'',ex:'priorité à la baisse de masse grasse (alimentation, cardio) et au gainage ; évitez de charger lourd les obliques, qui épaississent la taille'}];
+const BIL=[['biceps','bras (biceps)','curls et extensions en unilatéral (haltères), en commençant par le côté faible'],['forearm','avant-bras','travail unilatéral des avant-bras'],['thighTop','cuisses','fentes, squat bulgare, presse à une jambe'],['calf','mollets','extensions de mollets sur une jambe']];
+function buildBilan(){const R=S.R;if(!R||!R.AE)return null;const key=a=>(a.g==='McCallum'?'mc_':'')+a.id,A={};for(const a of R.AE)A[key(a)]=a;
+ const fort=[],faible=[];
+ for(const z of ZB){const q=z.ids.map(i=>A[i]).filter(Boolean);if(!q.length)continue;const d=q.reduce((s,a)=>s+a.dev,0)/q.length;
+  if(z.lb){if(d>5)faible.push({t:z.n+' au-dessus de la cible',d:'+'+fmt(d,0)+' % en moyenne sur '+q.length+' rapport'+(q.length>1?'s':''),p:d*.8,mu:'',ex:z.ex,k:z.k});else if(d<=0)fort.push({t:'Taille fine',d:fmt(Math.abs(d),0)+' % sous la cible',v:-d})}
+  else if(d>=3)fort.push({t:z.n,d:'+'+fmt(d,0)+' % au-dessus des proportions visées',v:d});
+  else if(d<=-7)faible.push({t:z.n+' en retrait',d:fmt(d,0)+' % par rapport aux proportions visées ('+q.length+' rapport'+(q.length>1?'s':'')+')',p:-d,mu:z.mu,ex:z.ex,k:z.k})}
+ for(const[id,n,ex]of BIL){const D=R.C[id+'D'],G=R.C[id+'G'];if(!(D>0&&G>0))continue;const df=Math.abs(D-G)/((D+G)/2)*100;
+  if(df>=4)faible.push({t:'Déséquilibre droite / gauche des '+n,d:'côté '+(D<G?'droit':'gauche')+' plus petit de '+fmt(Math.abs(D-G))+' cm ('+fmt(df,0)+' %)',p:6+df,mu:'',ex:ex});else if(df<2)fort.push({t:'Bonne symétrie des '+n,d:'écart de '+fmt(df,1)+' %',v:2-df})}
+ const row=id=>R.rows.find(r=>r.id===id);
+ const ps=[['shDiff','Épaules à des hauteurs différentes','renforcement unilatéral (port de charge d\'un côté, rowing à un bras), travail des trapèzes et du dentelé ; étirez le côté raccourci'],
+  ['earSh','Tête en avant des épaules','rentrés de menton (chin tucks), face pulls, étirement des pectoraux ; surveillez la posture devant les écrans'],
+  ['cva','Angle oreille–épaule faible','rentrés de menton, renforcement des fléchisseurs profonds du cou et du haut du dos'],
+  ['hipDiff','Bassin incliné','fentes, squat bulgare, gainage latéral, étirement du carré des lombes du côté haut'],
+  ['shift','Tronc décalé latéralement','travail unilatéral et gainage latéral (planche de côté)']];
+ for(const[id,t,ex]of ps){const r=row(id);if(r&&r.lvl>=1)faible.push({t:t+' ('+(r.lvl===2?'marqué':'modéré')+')',d:fmt(r.val)+' '+r.unit+(r.note?' — '+r.note:''),p:4+r.lvl*4,mu:'posture',ex:ex})}
+ const bf=row('bf');if(bf){const hi=S.prof.sex==='f'?32:25;if(bf.val>hi)faible.push({t:'Masse grasse élevée',d:fmt(bf.val)+' % (estimation)',p:(bf.val-hi)*1.5,mu:'',ex:'une baisse de masse grasse affinera la taille et fera ressortir le V du haut du corps'});else if(bf.val<(hi-8))fort.push({t:'Masse grasse basse',d:fmt(bf.val)+' % (estimation)',v:hi-bf.val})}
+ fort.sort((a,b)=>b.v-a.v);faible.sort((a,b)=>b.p-a.p);return{fort,faible,cible:faible.slice(0,5)}}
+function renderBilan(){const el=$('#bil'),B=buildBilan();S.bilan=B;if(!B){el.innerHTML='<p class="mut">Le bilan s\'affiche après l\'analyse.</p>';return}
+ const li=(a,cls)=>`<li><b>${esc(a.t)}</b><br><span class="mut small">${esc(a.d)}</span></li>`;
+ el.innerHTML=`<div class="grp"><h3>Points forts</h3>${B.fort.length?`<ul class="bl ok">${B.fort.slice(0,6).map(a=>li(a)).join('')}</ul>`:'<p class="mut small">Aucune zone nettement au-dessus des proportions visées pour l\'instant.</p>'}</div>
+ <div class="grp"><h3>Points faibles</h3>${B.faible.length?`<ul class="bl h">${B.faible.slice(0,8).map(a=>li(a)).join('')}</ul>`:'<p class="mut small">Pas de point faible marqué : vos proportions sont équilibrées.</p>'}</div>
+ <div class="grp" style="grid-column:1/-1"><h3>Zones à cibler en priorité</h3>${B.cible.length?`<ol class="pri">${B.cible.map(a=>`<li><b>${esc(a.t)}</b>${a.mu&&a.mu!=='posture'?`<br><span class="small">Muscles : ${esc(a.mu)}</span>`:''}<br><span class="small">${a.mu==='posture'?'Correctifs':'Pistes'} : ${esc(a.ex)}</span></li>`).join('')}</ol>`:'<p class="mut small">Rien de prioritaire : continuez un entraînement équilibré.</p>'}
+ <p class="mut small" style="margin:10px 0 0">Bilan automatique fondé sur vos mesures et les références classiques (nombre d'or, Reeves, McCallum). Pour plus de fiabilité, calibrez le poignet, la cheville et le genou au mètre ruban. Ce ne sont pas des conseils médicaux : en cas de douleur ou de déséquilibre postural marqué, demandez l'avis d'un professionnel.</p></div>`}
 /* historique */
 $('#save').addEventListener('click',()=>{if(!S.R||S.demo){status('Analysez vos photos avant d\'enregistrer.',1);return}if(S.saved){status('Ce scan est déjà enregistré.');return}
  const d=new Date(),p=n=>String(n).padStart(2,'0'),v={};S.R.rows.forEach(r=>{if(r.val!=null&&isFinite(r.val))v[r.id]=+r.val.toFixed(2)});
@@ -680,6 +774,8 @@ function csvScan(){const R=S.R,st=stamp(),meth=methodLabel(),rows=[['date','grou
  rows.push([st.iso,'Profil','methode','Méthode de scan',meth,'','','','','']);
  for(const r of R.rows)rows.push([st.iso,r.g,r.id,r.label,r.val,r.unit,r.note||'',r.src||(r.cal?'face/profil':''),r.cal&&S.cal[r.cal]?S.cal[r.cal]:'',r.lvl!=null?lv[r.lvl]:'']);
  for(const[id,lab]of LV)rows.push([st.iso,'Repères (hauteur depuis le sol)','lv_'+id,lab,S.L[id],'cm','position du repère utilisé','','','']);
+ if(S.bilan){for(const a of S.bilan.fort)rows.push([st.iso,'Bilan - point fort','',a.t,null,'',a.d,'','',''])
+  for(const a of S.bilan.faible)rows.push([st.iso,'Bilan - point faible','',a.t,null,'',a.d+(a.ex?' | pistes : '+a.ex:''),'','',''])}
  for(const w of R.warn)rows.push([st.iso,'Avertissement','','',null,'',w,'','','']);
  return{csv:toCSV(rows),name:'scan-'+st.file+'.csv'}}
 /* données brutes 360° : largeur de chaque section selon l'angle de vue */
@@ -700,7 +796,7 @@ $('#csvb').addEventListener('click',async()=>{const ids=[...new Set(S.hist.flatM
  const csv=[['date','poids',...ids].map(q).join(';'),...S.hist.map(h=>[h.date,h.w??'',...ids.map(i=>h.v[i]??'')].map(v=>typeof v==='number'?String(v).replace('.',','):q(v)).join(';'))].join('\n');
  const ta=$('#csv');ta.value=csv;try{await navigator.clipboard.writeText(csv);status('Historique copié en CSV (séparateur ;).')}catch(e){ta.style.display='block';ta.select();status('Copie bloquée : sélectionnez le texte ci-dessous.',1)}});
 
-function renderAll(){renderKF();renderTables();renderPosture();renderHist();for(const v of Object.keys(VN))drawView(v)}
+function renderAll(){renderKF();renderTables();renderAE();renderBilan();renderPosture();renderHist();for(const v of Object.keys(VN))drawView(v)}
 function loadDemo(){S.demo=true;S.Q=null;try{renderPick()}catch(e){}for(const v of Object.keys(VN))S.views[v]={mask:BS.synth(v)};const keep=S.prof.height;S.prof.height=175;try{analyze()}catch(e){}S.prof.height=keep;S.R&&(S.saved=null);renderAll()}
 $('#demo').addEventListener('click',()=>{loadDemo();location.hash='top'});
 new ResizeObserver(()=>{for(const v of Object.keys(VN))drawView(v)}).observe($('#views'));
